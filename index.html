@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Base Jet Shooter — 1-100 Levels</title>
+  <title>Base Jet Shooter — 1-100 Long Levels, PFPs & Jet Skins</title>
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     body {
@@ -26,7 +26,7 @@
       align-items: center;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(8, 13, 26, 0.85);
+      background: rgba(8, 13, 26, 0.88);
       border-bottom: 1px solid rgba(59, 130, 246, 0.25);
       backdrop-filter: blur(8px);
       font-size: 12px;
@@ -35,12 +35,12 @@
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .pill {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       padding: 5px 10px;
       border-radius: 999px;
       font-weight: 700;
@@ -48,6 +48,7 @@
     .pts { color: #4ade80; }
     .lvl { color: #60a5fa; }
     .hp { color: #f87171; }
+    .rem { color: #fde047; }
     .ab-tag {
       background: rgba(139, 92, 246, 0.22);
       border-color: rgba(167, 139, 250, 0.5);
@@ -73,27 +74,29 @@
       height: 100vh;
     }
 
-    /* Upgrade & Level Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(3, 7, 18, 0.82);
+      background: rgba(3, 7, 18, 0.84);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
     .hidden { display: none !important; }
 
     .modal-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 500px;
       background: #0f172a;
       border: 1px solid rgba(96, 165, 250, 0.35);
       border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-title {
       margin: 0 0 6px;
@@ -102,27 +105,51 @@
       text-align: center;
     }
     .modal-sub {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 12px;
       color: #94a3b8;
       text-align: center;
       line-height: 1.45;
     }
+    .sec-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #93c5fd;
+      margin: 12px 0 8px;
+    }
     .up-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .up-item {
       background: #162033;
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+    }
+    .up-item.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+    .skin-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skin-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.45);
+      flex-shrink: 0;
     }
     .up-name { font-size: 13px; font-weight: 800; color: #f8fafc; }
     .up-desc { font-size: 11px; color: #94a3b8; }
@@ -135,6 +162,15 @@
       cursor: pointer;
       background: #22c55e;
       color: #052e16;
+    }
+    .up-buy.equip {
+      background: #3b82f6;
+      color: #fff;
+    }
+    .up-buy.equipped {
+      background: #1e293b;
+      color: #38bdf8;
+      cursor: default;
     }
     .up-buy:disabled {
       background: #334155;
@@ -169,6 +205,7 @@
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -177,19 +214,19 @@
   <div class="hud">
     <div class="hud-group">
       <div class="pill lvl">LVL <span id="hudLvl">1</span>/100</div>
+      <div class="pill rem">HOSTILES LEFT: <span id="hudRem">0</span></div>
       <div class="pill pts">PTS: <span id="hudPts">0</span></div>
       <div class="pill hp">HP: <span id="hudHp">100</span></div>
       <div class="pill ab-tag" id="hudAbility">Ability: --</div>
     </div>
     <div class="hud-group">
-      <button class="hud-btn gold" onclick="openModal('upgrade')">Jet Hangar (Upgrade)</button>
+      <button class="hud-btn gold" onclick="openModal('upgrade')">Hangar & Skins</button>
       <button class="hud-btn" onclick="openModal('level')">Jump Level</button>
     </div>
   </div>
 
   <canvas id="gameCanvas"></canvas>
 
-  <!-- Start / Level / GameOver / Upgrade Modal -->
   <div class="modal-backdrop" id="modal">
     <div class="modal-card" id="modalContent"></div>
   </div>
@@ -205,12 +242,85 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Base Team Members as Alien Commanders
+    // Base Team Members as Alien Commanders (with PFP URLs + crisp fallback badge)
     const BASE_TEAM = [
-      { name: "Jesse", role: "Base Lead", color: "#3b82f6", accent: "#93c5fd" },
-      { name: "Youssef", role: "Builder Ops", color: "#10b981", accent: "#6ee7b7" },
-      { name: "Don", role: "Community Force", color: "#f59e0b", accent: "#fcd34d" },
-      { name: "Base Squad", role: "Onchain Vanguard", color: "#8b5cf6", accent: "#c4b5fd" }
+      {
+        name: "Jesse",
+        role: "Base Lead",
+        color: "#3b82f6",
+        accent: "#93c5fd",
+        pfp: "https://unavatar.io/x/jessepollak"
+      },
+      {
+        name: "Youssef",
+        role: "Builder Ops",
+        color: "#10b981",
+        accent: "#6ee7b7",
+        pfp: "https://unavatar.io/x/youssef"
+      },
+      {
+        name: "Don",
+        role: "Community Force",
+        color: "#f59e0b",
+        accent: "#fcd34d",
+        pfp: "https://unavatar.io/x/donofbase"
+      },
+      {
+        name: "Base Squad",
+        role: "Onchain Vanguard",
+        color: "#8b5cf6",
+        accent: "#c4b5fd",
+        pfp: "https://unavatar.io/x/base"
+      }
+    ];
+
+    const pfpImages = {};
+    for (const m of BASE_TEAM) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = m.pfp;
+      img.onload = () => { pfpImages[m.name] = img; };
+      img.onerror = () => { pfpImages[m.name] = null; };
+    }
+
+    // Fighter Jet Skins
+    const JET_SKINS = [
+      {
+        id: "cobalt",
+        name: "Base Cobalt",
+        desc: "Classic blue interceptor",
+        body: "#e2e8f0",
+        trim: "#2563eb",
+        wing: "#1d4ed8",
+        cost: 0
+      },
+      {
+        id: "duck_gold",
+        name: "Duck Gold",
+        desc: "Golden striker jet",
+        body: "#fef08a",
+        trim: "#eab308",
+        wing: "#ca8a04",
+        cost: 180
+      },
+      {
+        id: "cyber_violet",
+        name: "Cyber Violet",
+        desc: "Neon purple phantom",
+        body: "#f3e8ff",
+        trim: "#9333ea",
+        wing: "#6b21a8",
+        cost: 360
+      },
+      {
+        id: "crimson_ace",
+        name: "Crimson Ace",
+        desc: "High-heat red falcon",
+        body: "#fee2e2",
+        trim: "#ef4444",
+        wing: "#b91c1c",
+        cost: 600
+      }
     ];
 
     // Random Enemy Ability Pool per Level
@@ -219,18 +329,19 @@
       { id: "dash", label: "Hyper Dash", desc: "Sudden sideways warp dashes" },
       { id: "burst", label: "Nova Ring Burst", desc: "Periodically releases radial orbs" },
       { id: "snipe", label: "Aimed Laser Dart", desc: "Fast targeted shots toward your jet" },
-      { id: "shield", label: "Nano Barrier", desc: "Tougher armor & periodic shield aura" }
+      { id: "shield", label: "Nano Barrier", desc: "Tougher armor & shield ring" }
     ];
 
-    // Jet & Game State
-    const STORAGE_KEY = "base_jet_shooter_v1";
+    const STORAGE_KEY = "base_jet_shooter_v2";
     let state = {
       level: 1,
       points: 0,
       weaponLvl: 1,
       engineLvl: 1,
       armorLvl: 1,
-      specialLvl: 0
+      specialLvl: 0,
+      skinId: "cobalt",
+      unlockedSkins: ["cobalt"]
     };
 
     function saveState() {
@@ -240,7 +351,14 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = { ...state, ...JSON.parse(raw) };
+        if (!Array.isArray(state.unlockedSkins) || !state.unlockedSkins.includes("cobalt")) {
+          state.unlockedSkins = ["cobalt"];
+        }
       } catch (_) {}
+    }
+
+    function getActiveSkin() {
+      return JET_SKINS.find(s => s.id === state.skinId) || JET_SKINS[0];
     }
 
     let jet = {
@@ -255,7 +373,7 @@
     let enemyBullets = [];
     let enemies = [];
     let particles = [];
-    let stars = Array.from({ length: 70 }, () => ({
+    let stars = Array.from({ length: 75 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       r: Math.random() * 1.8 + 0.5,
@@ -281,6 +399,11 @@
       jet.hp = Math.min(jet.maxHp, Math.max(jet.hp, jet.maxHp));
     }
 
+    function updateRemainingHud() {
+      const rem = Math.max(0, enemiesToSpawn + enemies.length);
+      document.getElementById("hudRem").textContent = rem;
+    }
+
     function setupLevel(lvl) {
       state.level = Math.max(1, Math.min(100, lvl));
       recalcJetStats();
@@ -294,12 +417,11 @@
       enemies = [];
       particles = [];
 
-      // Pick Base team member & random ability for this level
       levelBossMember = BASE_TEAM[(state.level - 1) % BASE_TEAM.length];
       currentLevelAbility = ABILITY_POOL[Math.floor(Math.random() * ABILITY_POOL.length)];
 
-      // Scale 1 -> 100
-      enemiesToSpawn = 5 + Math.floor(state.level * 0.45);
+      // Longer levels with multi-wave feel & final Commander Boss
+      enemiesToSpawn = 16 + Math.floor(state.level * 1.15);
       spawnTimer = 0;
       shotTimer = 0;
       specialCooldown = 0;
@@ -308,30 +430,33 @@
       document.getElementById("hudPts").textContent = state.points;
       document.getElementById("hudHp").textContent = jet.hp;
       document.getElementById("hudAbility").textContent = `${levelBossMember.name}: ${currentLevelAbility.label}`;
+      updateRemainingHud();
       saveState();
     }
 
     function spawnEnemy() {
-      const scale = 1 + (state.level - 1) * 0.14;
-      const member = BASE_TEAM[(state.level + enemies.length) % BASE_TEAM.length];
-      const isCaptain = enemiesToSpawn === 1 && enemies.length === 0;
-      const baseHp = (28 + state.level * 6) * (isCaptain ? 2.2 : 1);
+      const member = BASE_TEAM[(state.level + enemiesToSpawn) % BASE_TEAM.length];
+      const isFinalCommander = enemiesToSpawn === 1;
+      const isHeavyWave = enemiesToSpawn % 5 === 0;
+      const mult = isFinalCommander ? 3.2 : (isHeavyWave ? 1.7 : 1);
+      const baseHp = (34 + state.level * 7) * mult;
 
       enemies.push({
-        x: 45 + Math.random() * Math.max(80, canvas.width - 90),
-        y: -36,
-        vx: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.min(3.5, state.level * 0.03)),
-        vy: 1.1 + Math.min(2.6, state.level * 0.02),
-        r: isCaptain ? 26 : 20,
+        x: 48 + Math.random() * Math.max(80, canvas.width - 96),
+        y: -40,
+        vx: (Math.random() < 0.5 ? -1 : 1) * (1.25 + Math.min(3.6, state.level * 0.03)),
+        vy: isFinalCommander ? 0.9 : (1.15 + Math.min(2.4, state.level * 0.02)),
+        r: isFinalCommander ? 30 : (isHeavyWave ? 24 : 20),
         hp: baseHp,
         maxHp: baseHp,
-        ptsReward: Math.round((25 + state.level * 8) * (isCaptain ? 2 : 1)),
+        ptsReward: Math.round((28 + state.level * 8) * mult),
         member,
+        isFinalCommander,
         ability: currentLevelAbility.id,
-        shootCd: Math.max(35, 95 - Math.floor(state.level * 0.55)),
-        dashCd: 90,
-        scale
+        shootCd: Math.max(32, 90 - Math.floor(state.level * 0.5)),
+        dashCd: 95
       });
+      updateRemainingHud();
     }
 
     function spawnExplosion(x, y, color, count = 12) {
@@ -353,6 +478,7 @@
       const spreadCount = Math.min(5, 1 + Math.floor((state.weaponLvl - 1) / 2));
       const baseAngle = -Math.PI / 2;
       const step = 0.14;
+      const skin = getActiveSkin();
 
       for (let i = 0; i < spreadCount; i++) {
         const offset = i - (spreadCount - 1) / 2;
@@ -362,29 +488,24 @@
           y: jet.y - 16,
           vx: Math.cos(ang) * 9.5,
           vy: Math.sin(ang) * 9.5,
-          dmg
+          dmg,
+          color: skin.trim
         });
       }
 
-      // Special Ability auto-pulse if upgraded
       if (state.specialLvl > 0 && specialCooldown <= 0) {
-        specialCooldown = Math.max(90, 220 - state.specialLvl * 20);
-        bullets.push({
-          x: jet.x - 22,
-          y: jet.y - 6,
-          vx: -1.6,
-          vy: -11,
-          dmg: dmg * 1.4,
-          special: true
-        });
-        bullets.push({
-          x: jet.x + 22,
-          y: jet.y - 6,
-          vx: 1.6,
-          vy: -11,
-          dmg: dmg * 1.4,
-          special: true
-        });
+        specialCooldown = Math.max(85, 210 - state.specialLvl * 20);
+        for (const dir of [-1, 1]) {
+          bullets.push({
+            x: jet.x + dir * 22,
+            y: jet.y - 6,
+            vx: dir * 1.5,
+            vy: -11,
+            dmg: dmg * 1.45,
+            special: true,
+            color: "#c084fc"
+          });
+        }
       }
     }
 
@@ -401,12 +522,13 @@
           });
         }
       } else if (en.ability === "burst") {
-        for (let k = 0; k < 6; k++) {
-          const ang = (Math.PI * 2 * k) / 6;
+        const count = en.isFinalCommander ? 8 : 6;
+        for (let k = 0; k < count; k++) {
+          const ang = (Math.PI * 2 * k) / count;
           enemyBullets.push({
             x: en.x, y: en.y,
-            vx: Math.cos(ang) * (speed * 0.8),
-            vy: Math.sin(ang) * (speed * 0.8),
+            vx: Math.cos(ang) * (speed * 0.82),
+            vy: Math.sin(ang) * (speed * 0.82),
             color: "#f472b6"
           });
         }
@@ -429,7 +551,6 @@
     }
 
     function update() {
-      // Stars background
       for (const s of stars) {
         s.y += s.s * (1 + state.level * 0.01);
         if (s.y > canvas.height) {
@@ -440,7 +561,6 @@
 
       if (paused) return;
 
-      // Jet movement (Keyboard + Touch/Pointer)
       const moveSpeed = 5.5 + (state.engineLvl - 1) * 0.8;
       if (keys["ArrowLeft"] || keys["a"] || keys["A"]) jet.x -= moveSpeed;
       if (keys["ArrowRight"] || keys["d"] || keys["D"]) jet.x += moveSpeed;
@@ -448,28 +568,26 @@
       if (keys["ArrowDown"] || keys["s"] || keys["S"]) jet.y += moveSpeed;
 
       jet.x = Math.max(24, Math.min(canvas.width - 24, jet.x));
-      jet.y = Math.max(70, Math.min(canvas.height - 28, jet.y));
+      jet.y = Math.max(76, Math.min(canvas.height - 28, jet.y));
       if (jet.invuln > 0) jet.invuln--;
       if (specialCooldown > 0) specialCooldown--;
 
-      // Auto-fire jet cannons
       shotTimer--;
       if (shotTimer <= 0) {
         shotTimer = Math.max(7, 16 - state.weaponLvl);
         firePlayerWeapons();
       }
 
-      // Spawn enemies
       if (enemiesToSpawn > 0) {
         spawnTimer--;
         if (spawnTimer <= 0) {
           spawnEnemy();
           enemiesToSpawn--;
-          spawnTimer = Math.max(22, 65 - Math.floor(state.level * 0.35));
+          spawnTimer = Math.max(34, 85 - Math.floor(state.level * 0.35));
+          updateRemainingHud();
         }
       }
 
-      // Update player bullets
       for (let i = bullets.length - 1; i >= 0; i--) {
         const b = bullets[i];
         b.x += b.vx;
@@ -485,12 +603,13 @@
           if (dx * dx + dy * dy < (en.r + 6) * (en.r + 6)) {
             en.hp -= b.dmg;
             bullets.splice(i, 1);
-            spawnExplosion(b.x, b.y, b.special ? "#c084fc" : "#60a5fa", 4);
+            spawnExplosion(b.x, b.y, b.color || "#60a5fa", 4);
             if (en.hp <= 0) {
               state.points += en.ptsReward;
               document.getElementById("hudPts").textContent = state.points;
-              spawnExplosion(en.x, en.y, en.member.color, 16);
+              spawnExplosion(en.x, en.y, en.member.color, en.isFinalCommander ? 26 : 16);
               enemies.splice(j, 1);
+              updateRemainingHud();
               saveState();
             }
             break;
@@ -498,16 +617,15 @@
         }
       }
 
-      // Update enemies
       for (let i = enemies.length - 1; i >= 0; i--) {
         const en = enemies[i];
         en.x += en.vx;
         en.y += en.vy;
 
-        if (en.x < 30 || en.x > canvas.width - 30) en.vx *= -1;
-        if (en.y > 190 + (i % 3) * 45) en.vy = Math.min(en.vy, 0.55);
+        if (en.x < 34 || en.x > canvas.width - 34) en.vx *= -1;
+        const maxY = en.isFinalCommander ? 165 : (210 + (i % 3) * 48);
+        if (en.y > maxY) en.vy = Math.min(en.vy, 0.45);
 
-        // Dash ability
         if (en.ability === "dash") {
           en.dashCd--;
           if (en.dashCd <= 0) {
@@ -518,20 +636,21 @@
 
         en.shootCd--;
         if (en.shootCd <= 0) {
-          en.shootCd = Math.max(35, 95 - Math.floor(state.level * 0.55));
+          en.shootCd = Math.max(32, 90 - Math.floor(state.level * 0.5));
           enemyAttack(en);
         }
 
-        // Collision with jet
         const dx = en.x - jet.x;
         const dy = en.y - jet.y;
         if (jet.invuln <= 0 && dx * dx + dy * dy < (en.r + 18) * (en.r + 18)) {
           damageJet(15 + Math.floor(state.level * 0.25));
-          enemies.splice(i, 1);
+          if (!en.isFinalCommander) {
+            enemies.splice(i, 1);
+            updateRemainingHud();
+          }
         }
       }
 
-      // Update enemy bullets
       for (let i = enemyBullets.length - 1; i >= 0; i--) {
         const eb = enemyBullets[i];
         eb.x += eb.vx;
@@ -548,7 +667,6 @@
         }
       }
 
-      // Update particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.x += pt.vx;
@@ -557,9 +675,8 @@
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Check Level Clear
       if (enemiesToSpawn === 0 && enemies.length === 0 && !paused) {
-        const bonus = 50 + state.level * 15;
+        const bonus = 75 + state.level * 20;
         state.points += bonus;
         saveState();
         openModal("levelClear", bonus);
@@ -580,7 +697,6 @@
       ctx.fillStyle = "#050811";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Stars
       ctx.fillStyle = "#94a3b8";
       for (const s of stars) {
         ctx.beginPath();
@@ -588,15 +704,13 @@
         ctx.fill();
       }
 
-      // Player Bullets
       for (const b of bullets) {
-        ctx.fillStyle = b.special ? "#c084fc" : "#38bdf8";
+        ctx.fillStyle = b.color || "#38bdf8";
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.special ? 5.5 : 4, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Enemy Bullets
       for (const eb of enemyBullets) {
         ctx.fillStyle = eb.color || "#f87171";
         ctx.beginPath();
@@ -604,77 +718,104 @@
         ctx.fill();
       }
 
-      // Base Team Alien Enemies
+      // Base Team Alien Enemies with PFP
       for (const en of enemies) {
         ctx.save();
         ctx.translate(en.x, en.y);
 
-        // Shield aura if shield ability
         if (en.ability === "shield") {
-          ctx.strokeStyle = "rgba(96, 165, 250, 0.55)";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = "rgba(96, 165, 250, 0.65)";
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.arc(0, 0, en.r + 6, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        // Alien saucer/body
-        ctx.fillStyle = en.member.color;
+        // Outer ring
+        ctx.strokeStyle = en.isFinalCommander ? "#fde047" : en.member.color;
+        ctx.lineWidth = en.isFinalCommander ? 3.5 : 2.5;
         ctx.beginPath();
         ctx.arc(0, 0, en.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.stroke();
 
-        // Alien eyes
-        ctx.fillStyle = "#090d16";
+        // Circular PFP clip
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(-6, -3, 3.2, 0, Math.PI * 2);
-        ctx.arc(6, -3, 3.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(0, 0, en.r - 2, 0, Math.PI * 2);
+        ctx.clip();
 
-        // Name tag (Base team member)
-        ctx.fillStyle = "#f8fafc";
+        const pfp = pfpImages[en.member.name];
+        if (pfp) {
+          ctx.drawImage(pfp, -en.r, -en.r, en.r * 2, en.r * 2);
+        } else {
+          ctx.fillStyle = en.member.color;
+          ctx.fillRect(-en.r, -en.r, en.r * 2, en.r * 2);
+          ctx.fillStyle = "#090d16";
+          ctx.beginPath();
+          ctx.arc(-6, -3, 3.2, 0, Math.PI * 2);
+          ctx.arc(6, -3, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(en.member.name[0], 0, 10);
+        }
+        ctx.restore();
+
+        // Name tag
+        ctx.fillStyle = en.isFinalCommander ? "#fde047" : "#f8fafc";
         ctx.font = "bold 10px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(en.member.name, 0, en.r + 12);
+        ctx.fillText(en.isFinalCommander ? `${en.member.name} (BOSS)` : en.member.name, 0, en.r + 12);
 
-        // Mini HP bar
+        // HP bar
         const hpRatio = Math.max(0, en.hp / en.maxHp);
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.fillRect(-16, -en.r - 10, 32, 4);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.fillRect(-18, -en.r - 10, 36, 4);
         ctx.fillStyle = "#4ade80";
-        ctx.fillRect(-16, -en.r - 10, 32 * hpRatio, 4);
+        ctx.fillRect(-18, -en.r - 10, 36 * hpRatio, 4);
 
         ctx.restore();
       }
 
-      // Fighter Jet
+      // Fighter Jet with Active Skin
+      const skin = getActiveSkin();
       if (!(jet.invuln > 0 && Math.floor(jet.invuln / 4) % 2 === 0)) {
         ctx.save();
         ctx.translate(jet.x, jet.y);
 
-        // Jet fuselage
-        ctx.fillStyle = "#e2e8f0";
+        // Swept wings
+        ctx.fillStyle = skin.wing;
         ctx.beginPath();
-        ctx.moveTo(0, -24);
-        ctx.lineTo(18, 14);
-        ctx.lineTo(0, 7);
-        ctx.lineTo(-18, 14);
+        ctx.moveTo(0, -8);
+        ctx.lineTo(24, 15);
+        ctx.lineTo(0, 9);
+        ctx.lineTo(-24, 15);
         ctx.closePath();
         ctx.fill();
 
-        // Cockpit & wing trim
-        ctx.fillStyle = "#2563eb";
+        // Fuselage
+        ctx.fillStyle = skin.body;
         ctx.beginPath();
-        ctx.moveTo(0, -10);
-        ctx.lineTo(7, 5);
-        ctx.lineTo(-7, 5);
+        ctx.moveTo(0, -25);
+        ctx.lineTo(12, 13);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(-12, 13);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cockpit trim
+        ctx.fillStyle = skin.trim;
+        ctx.beginPath();
+        ctx.moveTo(0, -11);
+        ctx.lineTo(6, 4);
+        ctx.lineTo(-6, 4);
         ctx.closePath();
         ctx.fill();
 
         ctx.restore();
       }
 
-      // Particles
       for (const pt of particles) {
         ctx.globalAlpha = Math.max(0, pt.life / 35);
         ctx.fillStyle = pt.color;
@@ -691,23 +832,21 @@
       requestAnimationFrame(loop);
     }
 
-    // Controls: Drag / Touch / Mouse + Keyboard
     canvas.addEventListener("pointerdown", (e) => {
       dragging = true;
       jet.x = e.clientX;
-      jet.y = Math.max(70, e.clientY - 24);
+      jet.y = Math.max(76, e.clientY - 24);
     });
     canvas.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       jet.x = e.clientX;
-      jet.y = Math.max(70, e.clientY - 24);
+      jet.y = Math.max(76, e.clientY - 24);
     });
     window.addEventListener("pointerup", () => { dragging = false; });
 
     window.addEventListener("keydown", (e) => { keys[e.key] = true; });
     window.addEventListener("keyup", (e) => { keys[e.key] = false; });
 
-    // Modals: Start, Upgrade, Level Jump, Level Clear, Game Over
     function openModal(mode, bonus = 0) {
       paused = true;
       const modal = document.getElementById("modal");
@@ -720,9 +859,36 @@
         const aCost = getUpgradeCost(75, state.armorLvl);
         const sCost = getUpgradeCost(120, state.specialLvl + 1);
 
+        const skinsHtml = JET_SKINS.map(sk => {
+          const unlocked = state.unlockedSkins.includes(sk.id);
+          const equipped = state.skinId === sk.id;
+          let btnHtml = "";
+          if (equipped) {
+            btnHtml = `<button class="up-buy equipped" disabled>Equipped</button>`;
+          } else if (unlocked) {
+            btnHtml = `<button class="up-buy equip" onclick="selectOrBuySkin('${sk.id}')">Equip Skin</button>`;
+          } else {
+            btnHtml = `<button class="up-buy" ${state.points < sk.cost ? "disabled" : ""} onclick="selectOrBuySkin('${sk.id}')">Unlock (${sk.cost})</button>`;
+          }
+          return `
+            <div class="up-item ${equipped ? "selected" : ""}">
+              <div>
+                <div class="skin-top">
+                  <span class="skin-swatch" style="background:${sk.trim}"></span>
+                  <div class="up-name">${sk.name}</div>
+                </div>
+                <div class="up-desc">${sk.desc}</div>
+              </div>
+              ${btnHtml}
+            </div>
+          `;
+        }).join("");
+
         box.innerHTML = `
-          <h2 class="modal-title">Fighter Jet Hangar</h2>
+          <h2 class="modal-title">Fighter Jet Hangar & Skins</h2>
           <p class="modal-sub">Available Points: <strong style="color:#4ade80">${state.points} PTS</strong></p>
+
+          <div class="sec-label">Jet Upgrades</div>
           <div class="up-grid">
             <div class="up-item">
               <div>
@@ -753,38 +919,57 @@
               <button class="up-buy" ${state.points < sCost ? "disabled" : ""} onclick="buyUpgrade('special', ${sCost})">Upgrade (${sCost})</button>
             </div>
           </div>
+
+          <div class="sec-label">Jet Skins</div>
+          <div class="up-grid">${skinsHtml}</div>
+
           <button class="full-btn hud-btn green" onclick="resumeGame()">Resume Battle</button>
         `;
       } else if (mode === "levelClear") {
         const nextLvl = Math.min(100, state.level + 1);
         box.innerHTML = `
           <h2 class="modal-title">Level ${state.level} Cleared!</h2>
-          <p class="modal-sub">Wave cleared! Earned <strong style="color:#4ade80">+${bonus} PTS</strong> bonus. Total: <strong style="color:#4ade80">${state.points} PTS</strong>.</p>
+          <p class="modal-sub">All waves & Commander defeated! Earned <strong style="color:#4ade80">+${bonus} PTS</strong>. Total: <strong style="color:#4ade80">${state.points} PTS</strong>.</p>
           <div class="up-grid">
-            <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Upgrade Jet</button>
+            <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Hangar & Skins</button>
             <button class="full-btn hud-btn green" onclick="startSpecificLevel(${nextLvl})">Next: Level ${nextLvl}</button>
           </div>
         `;
       } else if (mode === "gameOver") {
         box.innerHTML = `
           <h2 class="modal-title" style="color:#f87171">Jet Down at Level ${state.level}</h2>
-          <p class="modal-sub">Base team aliens overwhelmed your jet! You still have <strong style="color:#4ade80">${state.points} PTS</strong> to upgrade.</p>
+          <p class="modal-sub">Base team squad took down your jet! Balance: <strong style="color:#4ade80">${state.points} PTS</strong>.</p>
           <div class="up-grid">
-            <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Upgrade Jet</button>
+            <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Hangar & Skins</button>
             <button class="full-btn hud-btn green" onclick="startSpecificLevel(${state.level})">Retry Level ${state.level}</button>
           </div>
         `;
       } else {
         box.innerHTML = `
           <h2 class="modal-title">Base Jet Shooter (1–100)</h2>
-          <p class="modal-sub">Pilot your fighter jet, defeat Base team aliens with random abilities each level, earn points, and upgrade your jet.</p>
+          <p class="modal-sub">Long multi-wave levels against Base team PFPs with random level abilities. Earn points to upgrade your jet & unlock skins.</p>
           <div class="lvl-picker">
             <span>Select Level (1–100):</span>
             <input type="number" id="jumpLvlInput" min="1" max="100" value="${state.level}" />
           </div>
           <button class="full-btn hud-btn green" onclick="startFromPicker()">Launch Level</button>
+          <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Hangar & Skins</button>
         `;
       }
+    }
+
+    function selectOrBuySkin(skinId) {
+      const sk = JET_SKINS.find(s => s.id === skinId);
+      if (!sk) return;
+      if (!state.unlockedSkins.includes(skinId)) {
+        if (state.points < sk.cost) return;
+        state.points -= sk.cost;
+        state.unlockedSkins.push(skinId);
+      }
+      state.skinId = skinId;
+      saveState();
+      document.getElementById("hudPts").textContent = state.points;
+      openModal("upgrade");
     }
 
     function buyUpgrade(type, cost) {
@@ -819,7 +1004,6 @@
       startSpecificLevel(val);
     }
 
-    // Init
     loadState();
     setupLevel(state.level || 1);
     openModal("start");
