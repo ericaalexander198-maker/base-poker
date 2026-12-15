@@ -15,7 +15,6 @@
       touch-action: none;
     }
 
-    /* Top Arcade HUD */
     .hud {
       position: fixed;
       top: 0;
@@ -27,7 +26,7 @@
       align-items: center;
       gap: 8px;
       padding: 10px 14px;
-      background: linear-gradient(180deg, rgba(10, 8, 26, 0.9) 0%, rgba(10, 8, 26, 0.35) 100%);
+      background: linear-gradient(180deg, rgba(10, 8, 26, 0.92) 0%, rgba(10, 8, 26, 0.4) 100%);
       font-size: 12px;
       flex-wrap: wrap;
     }
@@ -38,7 +37,7 @@
       flex-wrap: wrap;
     }
     .pill {
-      background: rgba(18, 22, 44, 0.85);
+      background: rgba(18, 22, 44, 0.88);
       border: 1px solid rgba(139, 92, 246, 0.35);
       padding: 5px 10px;
       border-radius: 999px;
@@ -65,7 +64,6 @@
     .hud-btn.gold { background: #eab308; color: #0f172a; border: none; }
     .hud-btn.green { background: #22c55e; color: #052e16; border: none; }
 
-    /* Bottom Arcade Shield / Energy Gauge (like screenshot) */
     .bottom-gauge {
       position: fixed;
       left: 14px;
@@ -74,7 +72,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(10, 12, 26, 0.82);
+      background: rgba(10, 12, 26, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 6px 10px;
       border-radius: 10px;
@@ -87,10 +85,7 @@
       min-width: 18px;
       text-align: center;
     }
-    .gauge-bars {
-      display: flex;
-      gap: 3px;
-    }
+    .gauge-bars { display: flex; gap: 3px; }
     .gauge-seg {
       width: 6px;
       height: 14px;
@@ -268,7 +263,7 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // Sound Synthesizer (Web Audio API)
+    // Sound Synthesizer
     let audioCtx = null;
     let soundEnabled = true;
 
@@ -284,7 +279,7 @@
       return audioCtx;
     }
 
-    function playTone(freq, endFreq, duration, type = "sine", vol = 0.06) {
+    function playTone(freq, endFreq, duration, type = "sine", vol = 0.05) {
       const ctxA = ensureAudio();
       if (!ctxA) return;
       const now = ctxA.currentTime;
@@ -302,18 +297,18 @@
     }
 
     const sfx = {
-      shoot: () => playTone(760, 320, 0.06, "triangle", 0.035),
-      hit: () => playTone(240, 110, 0.05, "square", 0.03),
-      explode: () => playTone(165, 42, 0.22, "sawtooth", 0.08),
+      shoot: () => playTone(740, 340, 0.05, "triangle", 0.025),
+      hit: () => playTone(240, 110, 0.045, "square", 0.022),
+      explode: () => playTone(160, 45, 0.2, "sawtooth", 0.065),
       pickup: () => {
-        playTone(587, 880, 0.08, "sine", 0.07);
-        setTimeout(() => playTone(880, 1174, 0.1, "sine", 0.07), 70);
+        playTone(587, 880, 0.08, "sine", 0.065);
+        setTimeout(() => playTone(880, 1174, 0.1, "sine", 0.065), 70);
       },
-      hurt: () => playTone(190, 65, 0.24, "sawtooth", 0.09),
+      hurt: () => playTone(185, 65, 0.22, "sawtooth", 0.075),
       levelUp: () => {
-        playTone(523, 659, 0.1, "triangle", 0.08);
-        setTimeout(() => playTone(659, 784, 0.1, "triangle", 0.08), 90);
-        setTimeout(() => playTone(784, 1046, 0.18, "triangle", 0.09), 180);
+        playTone(523, 659, 0.1, "triangle", 0.07);
+        setTimeout(() => playTone(659, 784, 0.1, "triangle", 0.07), 90);
+        setTimeout(() => playTone(784, 1046, 0.18, "triangle", 0.08), 180);
       }
     };
 
@@ -326,7 +321,7 @@
       }
     }
 
-    // Base Team & Ecosystem Builders/Leaders (Name-only badges, no PFP)
+    // Base Team & Ecosystem Builders/Leaders (Name-only)
     const BASE_TEAM = [
       { name: "Jesse", color: "#3b82f6", accent: "#93c5fd" },
       { name: "Cobie", color: "#a855f7", accent: "#e9d5ff" },
@@ -338,7 +333,6 @@
       { name: "Don", color: "#f97316", accent: "#fdba74" }
     ];
 
-    // 3D-Styled Fighter Jet Skins
     const JET_SKINS = [
       {
         id: "neon_falcon",
@@ -387,20 +381,20 @@
     ];
 
     const ABILITY_POOL = [
-      { id: "spread", label: "Triple Plasma Fan" },
-      { id: "dash", label: "Hyper Dash" },
-      { id: "burst", label: "Nova Ring Burst" },
-      { id: "snipe", label: "Aimed Laser Dart" },
-      { id: "shield", label: "Nano Barrier" }
+      { id: "spread", label: "Twin Arc Shot" },
+      { id: "dash", label: "Side Glide" },
+      { id: "burst", label: "Small Pulse" },
+      { id: "snipe", label: "Targeted Bolt" },
+      { id: "shield", label: "Light Guard" }
     ];
 
     const DROP_ABILITIES = [
-      { id: "nova_storm", name: "Nova Fan", color: "#38bdf8", duration: 420 },
-      { id: "rapid_overdrive", name: "Rapid Fire", color: "#facc15", duration: 420 },
-      { id: "aegis_shield", name: "Aegis Dome", color: "#34d399", duration: 480 }
+      { id: "nova_storm", name: "Triple Shot", color: "#38bdf8", duration: 450 },
+      { id: "rapid_overdrive", name: "Rapid Fire", color: "#facc15", duration: 450 },
+      { id: "aegis_shield", name: "Shield Dome", color: "#34d399", duration: 500 }
     ];
 
-    const STORAGE_KEY = "base_arcade_shooter_v4";
+    const STORAGE_KEY = "base_arcade_shooter_v5";
     let state = {
       level: 1,
       points: 0,
@@ -430,8 +424,8 @@
     let jet = {
       x: canvas.width / 2,
       y: canvas.height - 110,
-      hp: 100,
-      maxHp: 100,
+      hp: 120,
+      maxHp: 120,
       invuln: 0,
       activeBuff: null,
       buffTimer: 0
@@ -444,16 +438,15 @@
     let pickups = [];
     let particles = [];
 
-    // Cosmic Nebula & Starfield
-    let stars = Array.from({ length: 85 }, () => ({
+    let stars = Array.from({ length: 75 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 1.8 + 0.5,
-      s: Math.random() * 1.4 + 0.5
+      r: Math.random() * 1.7 + 0.5,
+      s: Math.random() * 1.2 + 0.4
     }));
     const planets = [
-      { xRatio: 0.64, yRatio: 0.56, r: 92, c1: "#3b1d5e", c2: "#140924" },
-      { xRatio: 0.34, yRatio: 0.46, r: 34, c1: "#2a1b47", c2: "#0d081a" }
+      { xRatio: 0.68, yRatio: 0.55, r: 85, c1: "#3b1d5e", c2: "#140924" },
+      { xRatio: 0.30, yRatio: 0.45, r: 30, c1: "#2a1b47", c2: "#0d081a" }
     ];
 
     let currentLevelAbility = ABILITY_POOL[0];
@@ -467,12 +460,15 @@
     let dragging = false;
     let keys = {};
 
+    const MAX_ENEMY_BULLETS = 18;
+    const MAX_ACTIVE_ENEMIES = 4;
+
     function getUpgradeCost(base, lvl) {
-      return Math.round(base * Math.pow(1.45, lvl - 1));
+      return Math.round(base * Math.pow(1.42, lvl - 1));
     }
 
     function recalcJetStats() {
-      jet.maxHp = 100 + (state.armorLvl - 1) * 25;
+      jet.maxHp = 120 + (state.armorLvl - 1) * 30;
       jet.hp = Math.min(jet.maxHp, Math.max(jet.hp, jet.maxHp));
       renderGauge();
     }
@@ -481,8 +477,7 @@
       document.getElementById("gaugeArmor").textContent = state.armorLvl;
       const ratio = jet.maxHp > 0 ? Math.max(0, Math.min(1, jet.hp / jet.maxHp)) : 0;
       const activeCount = Math.ceil(ratio * 12);
-      const wrap = document.getElementById("gaugeBars");
-      wrap.innerHTML = Array.from({ length: 12 }, (_, idx) =>
+      document.getElementById("gaugeBars").innerHTML = Array.from({ length: 12 }, (_, idx) =>
         `<div class="gauge-seg ${idx < activeCount ? "active" : ""}"></div>`
       ).join("");
     }
@@ -521,9 +516,9 @@
       levelBossMember = BASE_TEAM[(state.level - 1) % BASE_TEAM.length];
       currentLevelAbility = ABILITY_POOL[Math.floor(Math.random() * ABILITY_POOL.length)];
 
-      // Longer multi-wave level with one-by-one enemy entries + escort UFOs
-      enemiesToSpawn = 16 + Math.floor(state.level * 1.1);
-      spawnTimer = 12;
+      // Balanced length & pacing: 12 + level scaling, spawned 1-by-1 with clean spacing
+      enemiesToSpawn = 12 + Math.floor(state.level * 0.65);
+      spawnTimer = 25;
       shotTimer = 0;
       specialCooldown = 0;
 
@@ -539,16 +534,17 @@
 
     function spawnEscortUfosFor(parentEnemy, count) {
       for (let k = 0; k < count; k++) {
+        if (ufos.length >= 4) break;
         ufos.push({
-          x: parentEnemy.x + (k === 0 ? -44 : 44),
-          y: parentEnemy.y - 16,
-          orbitAngle: (k === 0 ? -1 : 1) * 0.9,
-          orbitSpeed: 0.045 * (k % 2 === 0 ? 1 : -1),
-          vy: 0.75 + Math.min(1.3, state.level * 0.012),
-          r: 13,
-          hp: 16 + state.level * 3,
-          ptsReward: 12 + state.level * 3,
-          shootCd: 55 + k * 25,
+          x: parentEnemy.x + (k === 0 ? -48 : 48),
+          y: parentEnemy.y - 12,
+          orbitAngle: (k === 0 ? -1 : 1) * 0.8,
+          orbitSpeed: 0.032 * (k % 2 === 0 ? 1 : -1),
+          vy: 0.55 + Math.min(0.8, state.level * 0.008),
+          r: 12,
+          hp: 14 + state.level * 2.5,
+          ptsReward: 14 + state.level * 3,
+          shootCd: 115 + k * 45,
           color: parentEnemy.member.accent
         });
       }
@@ -557,64 +553,68 @@
     function spawnNextEnemyOneByOne() {
       const member = BASE_TEAM[(state.level + enemiesToSpawn) % BASE_TEAM.length];
       const isFinalCommander = enemiesToSpawn === 1;
-      const mult = isFinalCommander ? 3.2 : 1.15;
-      const baseHp = (36 + state.level * 7) * mult;
-      const startX = 75 + Math.random() * Math.max(90, canvas.width - 150);
+      const mult = isFinalCommander ? 2.4 : 1.0;
+      const baseHp = (24 + state.level * 4.5) * mult;
+
+      // Spread lanes so enemies and name tags never overlap
+      const laneSlots = [0.2, 0.4, 0.6, 0.8];
+      const laneX = canvas.width * laneSlots[(enemiesToSpawn + state.level) % laneSlots.length];
       const pathType = enemiesToSpawn % 3;
 
       const enemy = {
-        x: startX,
-        baseX: startX,
-        y: -42,
-        r: isFinalCommander ? 28 : 20,
+        x: laneX,
+        baseX: laneX,
+        y: -38,
+        r: isFinalCommander ? 25 : 19,
         hp: baseHp,
         maxHp: baseHp,
-        ptsReward: Math.round((30 + state.level * 8) * mult),
+        ptsReward: Math.round((32 + state.level * 7) * mult),
         member,
         isFinalCommander,
         pathType,
         pathPhase: Math.random() * Math.PI * 2,
-        speedY: isFinalCommander ? 0.72 : (0.95 + Math.min(1.5, state.level * 0.015)),
+        speedY: isFinalCommander ? 0.62 : (0.78 + Math.min(1.1, state.level * 0.01)),
         ability: currentLevelAbility.id,
-        shootCd: Math.max(36, 92 - Math.floor(state.level * 0.45)),
+        shootCd: 95 + Math.floor(Math.random() * 45),
         dashBoost: 0
       };
 
       enemies.push(enemy);
+      // Spawn 1 small escort UFO (or 2 for final commander)
       spawnEscortUfosFor(enemy, isFinalCommander ? 2 : 1);
       updateRemainingHud();
     }
 
-    function spawnExplosion(x, y, color, count = 14) {
+    function spawnExplosion(x, y, color, count = 12) {
       for (let i = 0; i < count; i++) {
         const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-        const spd = 1.5 + Math.random() * 3.6;
+        const spd = 1.4 + Math.random() * 3.0;
         particles.push({
           x, y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          life: 24 + Math.random() * 14,
+          life: 22 + Math.random() * 12,
           color
         });
       }
     }
 
     function maybeDropAbility(x, y, isBoss) {
-      if (!isBoss && Math.random() > 0.28) return;
+      if (!isBoss && Math.random() > 0.32) return;
       const ab = DROP_ABILITIES[Math.floor(Math.random() * DROP_ABILITIES.length)];
-      pickups.push({ x, y, vy: 1.85, r: 14, ab });
+      pickups.push({ x, y, vy: 1.65, r: 14, ab });
     }
 
     function firePlayerWeapons() {
-      const dmg = 15 + (state.weaponLvl - 1) * 7;
+      const dmg = 18 + (state.weaponLvl - 1) * 8;
       const skin = getActiveSkin();
       let spreadCount = Math.min(5, 1 + Math.floor((state.weaponLvl - 1) / 2));
       if (jet.activeBuff && jet.activeBuff.id === "nova_storm") {
-        spreadCount = Math.max(spreadCount, 5);
+        spreadCount = Math.max(spreadCount, 3);
       }
 
       const baseAngle = -Math.PI / 2;
-      const step = 0.15;
+      const step = 0.14;
 
       for (let i = 0; i < spreadCount; i++) {
         const offset = i - (spreadCount - 1) / 2;
@@ -622,8 +622,8 @@
         bullets.push({
           x: jet.x + Math.cos(ang) * 16,
           y: jet.y - 18,
-          vx: Math.cos(ang) * 10.5,
-          vy: Math.sin(ang) * 10.5,
+          vx: Math.cos(ang) * 11,
+          vy: Math.sin(ang) * 11,
           dmg,
           style: skin.bulletStyle,
           color: skin.trim
@@ -631,14 +631,14 @@
       }
 
       if (state.specialLvl > 0 && specialCooldown <= 0) {
-        specialCooldown = Math.max(85, 210 - state.specialLvl * 20);
+        specialCooldown = Math.max(80, 190 - state.specialLvl * 18);
         for (const dir of [-1, 1]) {
           bullets.push({
             x: jet.x + dir * 24,
             y: jet.y - 6,
-            vx: dir * 1.4,
-            vy: -11.5,
-            dmg: dmg * 1.5,
+            vx: dir * 1.3,
+            vy: -12,
+            dmg: dmg * 1.6,
             style: "rocket",
             color: "#c084fc"
           });
@@ -647,12 +647,19 @@
       sfx.shoot();
     }
 
+    function pushEnemyBullet(eb) {
+      if (enemyBullets.length >= MAX_ENEMY_BULLETS) return;
+      enemyBullets.push(eb);
+    }
+
     function enemyAttack(en) {
-      const speed = 3.2 + Math.min(4.2, state.level * 0.038);
+      if (enemyBullets.length >= MAX_ENEMY_BULLETS) return;
+      const speed = 2.4 + Math.min(2.2, state.level * 0.022);
+
       if (en.ability === "spread") {
-        for (const off of [-0.26, 0, 0.26]) {
+        for (const off of [-0.2, 0.2]) {
           const ang = Math.PI / 2 + off;
-          enemyBullets.push({
+          pushEnemyBullet({
             x: en.x, y: en.y + en.r,
             vx: Math.cos(ang) * speed,
             vy: Math.sin(ang) * speed,
@@ -661,28 +668,27 @@
           });
         }
       } else if (en.ability === "burst") {
-        const count = en.isFinalCommander ? 8 : 6;
-        for (let k = 0; k < count; k++) {
-          const ang = (Math.PI * 2 * k) / count;
-          enemyBullets.push({
+        for (let k = 0; k < 4; k++) {
+          const ang = (Math.PI * 2 * k) / 4 + 0.4;
+          pushEnemyBullet({
             x: en.x, y: en.y,
-            vx: Math.cos(ang) * (speed * 0.82),
-            vy: Math.sin(ang) * (speed * 0.82),
+            vx: Math.cos(ang) * (speed * 0.78),
+            vy: Math.sin(ang) * (speed * 0.78),
             kind: "orb",
             color: "#f472b6"
           });
         }
       } else if (en.ability === "snipe") {
         const ang = Math.atan2(jet.y - en.y, jet.x - en.x);
-        enemyBullets.push({
+        pushEnemyBullet({
           x: en.x, y: en.y + en.r,
-          vx: Math.cos(ang) * (speed * 1.28),
-          vy: Math.sin(ang) * (speed * 1.28),
+          vx: Math.cos(ang) * (speed * 1.15),
+          vy: Math.sin(ang) * (speed * 1.15),
           kind: "dart",
           color: "#fb7185"
         });
       } else {
-        enemyBullets.push({
+        pushEnemyBullet({
           x: en.x, y: en.y + en.r,
           vx: 0,
           vy: speed,
@@ -693,12 +699,13 @@
     }
 
     function ufoAttack(ufo) {
+      if (enemyBullets.length >= MAX_ENEMY_BULLETS) return;
       const ang = Math.atan2(jet.y - ufo.y, jet.x - ufo.x);
-      enemyBullets.push({
+      pushEnemyBullet({
         x: ufo.x,
         y: ufo.y + ufo.r,
-        vx: Math.cos(ang) * 3.5,
-        vy: Math.sin(ang) * 3.5,
+        vx: Math.cos(ang) * 2.5,
+        vy: Math.sin(ang) * 2.5,
         kind: "ufo_beam",
         color: ufo.color
       });
@@ -707,7 +714,7 @@
     function update() {
       tickCount++;
       for (const s of stars) {
-        s.y += s.s * (1 + state.level * 0.01);
+        s.y += s.s * (1 + state.level * 0.008);
         if (s.y > canvas.height) {
           s.y = 0;
           s.x = Math.random() * canvas.width;
@@ -725,7 +732,7 @@
         }
       }
 
-      const moveSpeed = 5.6 + (state.engineLvl - 1) * 0.8;
+      const moveSpeed = 6.2 + (state.engineLvl - 1) * 0.8;
       if (keys["ArrowLeft"] || keys["a"] || keys["A"]) jet.x -= moveSpeed;
       if (keys["ArrowRight"] || keys["d"] || keys["D"]) jet.x += moveSpeed;
       if (keys["ArrowUp"] || keys["w"] || keys["W"]) jet.y -= moveSpeed;
@@ -739,20 +746,22 @@
       shotTimer--;
       if (shotTimer <= 0) {
         const rapid = (jet.activeBuff && jet.activeBuff.id === "rapid_overdrive") ? 4 : 0;
-        shotTimer = Math.max(5, 16 - state.weaponLvl - rapid);
+        shotTimer = Math.max(5, 14 - state.weaponLvl - rapid);
         firePlayerWeapons();
       }
 
-      if (enemiesToSpawn > 0) {
+      // Spawn one by one, keeping screen clean & readable
+      if (enemiesToSpawn > 0 && enemies.length < MAX_ACTIVE_ENEMIES) {
         spawnTimer--;
         if (spawnTimer <= 0) {
           spawnNextEnemyOneByOne();
           enemiesToSpawn--;
-          spawnTimer = Math.max(58, 115 - Math.floor(state.level * 0.4));
+          spawnTimer = Math.max(95, 165 - Math.floor(state.level * 0.4));
           updateRemainingHud();
         }
       }
 
+      // Player bullets
       for (let i = bullets.length - 1; i >= 0; i--) {
         const b = bullets[i];
         b.x += b.vx;
@@ -767,7 +776,7 @@
           const en = enemies[j];
           const dx = b.x - en.x;
           const dy = b.y - en.y;
-          if (dx * dx + dy * dy < (en.r + 7) * (en.r + 7)) {
+          if (dx * dx + dy * dy < (en.r + 8) * (en.r + 8)) {
             en.hp -= b.dmg;
             bullets.splice(i, 1);
             hit = true;
@@ -777,7 +786,7 @@
               sfx.explode();
               state.points += en.ptsReward;
               document.getElementById("hudPts").textContent = state.points;
-              spawnExplosion(en.x, en.y, en.member.color, en.isFinalCommander ? 28 : 16);
+              spawnExplosion(en.x, en.y, en.member.color, en.isFinalCommander ? 24 : 14);
               maybeDropAbility(en.x, en.y, en.isFinalCommander);
               enemies.splice(j, 1);
               updateRemainingHud();
@@ -792,7 +801,7 @@
           const ufo = ufos[u];
           const dx = b.x - ufo.x;
           const dy = b.y - ufo.y;
-          if (dx * dx + dy * dy < (ufo.r + 6) * (ufo.r + 6)) {
+          if (dx * dx + dy * dy < (ufo.r + 7) * (ufo.r + 7)) {
             ufo.hp -= b.dmg;
             bullets.splice(i, 1);
             sfx.hit();
@@ -801,7 +810,7 @@
               sfx.explode();
               state.points += ufo.ptsReward;
               document.getElementById("hudPts").textContent = state.points;
-              spawnExplosion(ufo.x, ufo.y, ufo.color, 10);
+              spawnExplosion(ufo.x, ufo.y, ufo.color, 9);
               ufos.splice(u, 1);
               updateRemainingHud();
               saveState();
@@ -811,42 +820,43 @@
         }
       }
 
+      // Enemy movement along stylish paths
       for (let i = enemies.length - 1; i >= 0; i--) {
         const en = enemies[i];
-        en.pathPhase += 0.032;
+        en.pathPhase += 0.025;
 
         if (en.pathType === 0) {
-          en.x = en.baseX + Math.sin(en.pathPhase) * 95;
+          en.x = en.baseX + Math.sin(en.pathPhase) * 65;
         } else if (en.pathType === 1) {
-          en.x = en.baseX + Math.sin(en.pathPhase * 1.4) * 115;
+          en.x = en.baseX + Math.sin(en.pathPhase * 1.2) * 75;
         } else {
-          en.x += Math.cos(en.pathPhase) * 2.2;
+          en.x += Math.cos(en.pathPhase) * 1.5;
         }
 
-        if (en.ability === "dash" && tickCount % 120 === 0) {
-          en.dashBoost = (jet.x > en.x ? 1 : -1) * 4.5;
+        if (en.ability === "dash" && tickCount % 160 === 0) {
+          en.dashBoost = (jet.x > en.x ? 1 : -1) * 3.0;
         }
-        en.dashBoost *= 0.92;
+        en.dashBoost *= 0.9;
         en.x += en.dashBoost;
-        en.x = Math.max(38, Math.min(canvas.width - 38, en.x));
+        en.x = Math.max(55, Math.min(canvas.width - 55, en.x));
 
-        const targetY = en.isFinalCommander ? 155 : (175 + (i % 3) * 44);
+        const targetY = en.isFinalCommander ? 150 : (150 + (i % 2) * 55);
         if (en.y < targetY) {
           en.y += en.speedY;
         } else {
-          en.y = targetY + Math.sin(en.pathPhase * 0.8) * 14;
+          en.y = targetY + Math.sin(en.pathPhase * 0.7) * 10;
         }
 
         en.shootCd--;
         if (en.shootCd <= 0) {
-          en.shootCd = Math.max(36, 92 - Math.floor(state.level * 0.45));
+          en.shootCd = Math.max(85, 145 - Math.floor(state.level * 0.4));
           enemyAttack(en);
         }
 
         const dx = en.x - jet.x;
         const dy = en.y - jet.y;
-        if (jet.invuln <= 0 && dx * dx + dy * dy < (en.r + 18) * (en.r + 18)) {
-          damageJet(15 + Math.floor(state.level * 0.25));
+        if (jet.invuln <= 0 && dx * dx + dy * dy < (en.r + 16) * (en.r + 16)) {
+          damageJet(12 + Math.floor(state.level * 0.15));
           if (!en.isFinalCommander) {
             enemies.splice(i, 1);
             updateRemainingHud();
@@ -854,27 +864,29 @@
         }
       }
 
+      // Escort UFOs
       for (let u = ufos.length - 1; u >= 0; u--) {
         const ufo = ufos[u];
         ufo.orbitAngle += ufo.orbitSpeed;
-        ufo.y = Math.min(canvas.height * 0.52, ufo.y + ufo.vy);
-        ufo.x = Math.max(24, Math.min(canvas.width - 24, ufo.x + Math.cos(ufo.orbitAngle) * 2.4));
+        ufo.y = Math.min(canvas.height * 0.46, ufo.y + ufo.vy);
+        ufo.x = Math.max(40, Math.min(canvas.width - 40, ufo.x + Math.cos(ufo.orbitAngle) * 1.8));
 
         ufo.shootCd--;
         if (ufo.shootCd <= 0) {
-          ufo.shootCd = 75;
+          ufo.shootCd = 135;
           ufoAttack(ufo);
         }
 
         const dx = ufo.x - jet.x;
         const dy = ufo.y - jet.y;
-        if (jet.invuln <= 0 && dx * dx + dy * dy < (ufo.r + 16) * (ufo.r + 16)) {
-          damageJet(10);
+        if (jet.invuln <= 0 && dx * dx + dy * dy < (ufo.r + 15) * (ufo.r + 15)) {
+          damageJet(8);
           ufos.splice(u, 1);
           updateRemainingHud();
         }
       }
 
+      // Enemy bullets
       for (let i = enemyBullets.length - 1; i >= 0; i--) {
         const eb = enemyBullets[i];
         eb.x += eb.vx;
@@ -885,16 +897,17 @@
         }
         const dx = eb.x - jet.x;
         const dy = eb.y - jet.y;
-        if (jet.invuln <= 0 && dx * dx + dy * dy < 20 * 20) {
+        if (jet.invuln <= 0 && dx * dx + dy * dy < 17 * 17) {
           enemyBullets.splice(i, 1);
-          damageJet(8 + Math.floor(state.level * 0.15));
+          damageJet(7 + Math.floor(state.level * 0.1));
         }
       }
 
+      // Pickups
       for (let p = pickups.length - 1; p >= 0; p--) {
         const pk = pickups[p];
         pk.y += pk.vy;
-        pk.x += Math.sin(tickCount * 0.06 + p) * 1.2;
+        pk.x += Math.sin(tickCount * 0.05 + p) * 1.0;
         if (pk.y > canvas.height + 24) {
           pickups.splice(p, 1);
           continue;
@@ -906,7 +919,7 @@
           jet.buffTimer = pk.ab.duration;
           sfx.pickup();
           updateBuffHud();
-          spawnExplosion(pk.x, pk.y, pk.ab.color, 14);
+          spawnExplosion(pk.x, pk.y, pk.ab.color, 12);
           pickups.splice(p, 1);
         }
       }
@@ -920,7 +933,7 @@
       }
 
       if (enemiesToSpawn === 0 && enemies.length === 0 && ufos.length === 0 && !paused) {
-        const bonus = 80 + state.level * 20;
+        const bonus = 85 + state.level * 20;
         state.points += bonus;
         saveState();
         sfx.levelUp();
@@ -934,18 +947,17 @@
         return;
       }
       jet.hp = Math.max(0, jet.hp - dmg);
-      jet.invuln = 55;
+      jet.invuln = 65;
       sfx.hurt();
       document.getElementById("hudHp").textContent = jet.hp;
       renderGauge();
-      spawnExplosion(jet.x, jet.y, "#ef4444", 16);
+      spawnExplosion(jet.x, jet.y, "#ef4444", 14);
       if (jet.hp <= 0) {
         openModal("gameOver");
       }
     }
 
     function draw() {
-      // Cosmic Space Nebula Background
       const bgGrad = ctx.createRadialGradient(
         canvas.width * 0.55,
         canvas.height * 0.52,
@@ -960,7 +972,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Distant Planets
       for (const pl of planets) {
         const px = canvas.width * pl.xRatio;
         const py = canvas.height * pl.yRatio;
@@ -973,7 +984,6 @@
         ctx.fill();
       }
 
-      // Stars
       ctx.fillStyle = "rgba(226, 232, 240, 0.75)";
       for (const s of stars) {
         ctx.beginPath();
@@ -1050,7 +1060,7 @@
         ctx.restore();
       }
 
-      // Ability Pickups
+      // Pickups
       for (const pk of pickups) {
         ctx.save();
         ctx.translate(pk.x, pk.y);
@@ -1093,7 +1103,7 @@
         ctx.restore();
       }
 
-      // Base Team Enemies (Name-only pill badge, no PFP)
+      // Base Team Enemies (Name-only)
       for (const en of enemies) {
         ctx.save();
         ctx.translate(en.x, en.y);
@@ -1106,7 +1116,6 @@
           ctx.stroke();
         }
 
-        // Alien ship body
         ctx.fillStyle = en.member.color;
         ctx.beginPath();
         ctx.moveTo(0, -en.r);
@@ -1123,22 +1132,20 @@
         ctx.arc(5, -2, 2.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Name tag
         const label = en.isFinalCommander ? `${en.member.name} • BOSS` : en.member.name;
         ctx.font = "bold 10px sans-serif";
         const tw = ctx.measureText(label).width + 10;
-        ctx.fillStyle = "rgba(9, 13, 26, 0.85)";
-        ctx.fillRect(-tw / 2, en.r + 4, tw, 15);
+        ctx.fillStyle = "rgba(9, 13, 26, 0.88)";
+        ctx.fillRect(-tw / 2, en.r + 5, tw, 15);
         ctx.fillStyle = en.isFinalCommander ? "#fde047" : "#f8fafc";
         ctx.textAlign = "center";
-        ctx.fillText(label, 0, en.r + 15);
+        ctx.fillText(label, 0, en.r + 16);
 
-        // HP bar
         const hpRatio = Math.max(0, en.hp / en.maxHp);
         ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
-        ctx.fillRect(-18, -en.r - 10, 36, 4);
+        ctx.fillRect(-18, -en.r - 11, 36, 4);
         ctx.fillStyle = "#4ade80";
-        ctx.fillRect(-18, -en.r - 10, 36 * hpRatio, 4);
+        ctx.fillRect(-18, -en.r - 11, 36 * hpRatio, 4);
 
         ctx.restore();
       }
@@ -1336,7 +1343,7 @@
       } else if (mode === "gameOver") {
         box.innerHTML = `
           <h2 class="modal-title" style="color:#f87171">Jet Down at Level ${state.level}</h2>
-          <p class="modal-sub">Squad & UFOs overwhelmed your jet! Balance: <strong style="color:#4ade80">${state.points} PTS</strong>.</p>
+          <p class="modal-sub">Squad & UFOs got your jet! Balance: <strong style="color:#4ade80">${state.points} PTS</strong>.</p>
           <div class="up-grid">
             <button class="full-btn hud-btn gold" onclick="openModal('upgrade')">Hangar & Skins</button>
             <button class="full-btn hud-btn green" onclick="startSpecificLevel(${state.level})">Retry Level ${state.level}</button>
@@ -1345,7 +1352,7 @@
       } else {
         box.innerHTML = `
           <h2 class="modal-title">Base Arcade Jet Shooter (1–100)</h2>
-          <p class="modal-sub">Classic cosmic space UI with sound effects, name-only Base squad enemies, escort UFOs, ability drops, and 3D jet skins.</p>
+          <p class="modal-sub">Drag/touch or use Arrow/WASD keys to dodge shots and blast Base squad enemies & UFOs. Collect AB drops and upgrade your jet!</p>
           <div class="lvl-picker">
             <span>Select Level (1–100):</span>
             <input type="number" id="jumpLvlInput" min="1" max="100" value="${state.level}" />
