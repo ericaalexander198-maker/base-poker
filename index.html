@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Base Poker — Oval Table</title>
+  <title>Base Poker — X Login & Chips</title>
   <style>
     * { box-sizing: border-box; user-select: none; }
     body {
@@ -18,19 +18,140 @@
       overflow-x: hidden;
     }
 
+    /* Onboarding Flow Screens (Steps 1, 2, 3) */
+    .flow-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .flow-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .steps-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .step-dot {
+      width: 28px;
+      height: 5px;
+      border-radius: 999px;
+      background: #334155;
+    }
+    .step-dot.active { background: #3b82f6; }
+    .step-dot.done { background: #22c55e; }
+
+    .flow-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0 0 8px;
+    }
+    .flow-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    .input-wrap {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #090d16;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .text-input:focus { border-color: #3b82f6; }
+    .err-text {
+      color: #f87171;
+      font-size: 12px;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .claim-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px dashed rgba(74, 222, 128, 0.45);
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+    }
+    .claim-amount {
+      font-size: 28px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+    .claim-meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .primary-btn.green {
+      background: #22c55e;
+      color: #052e16;
+    }
+    .secondary-link {
+      margin-top: 12px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+
     /* Top Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      background: rgba(10, 14, 23, 0.85);
+      padding: 10px 16px;
+      background: rgba(10, 14, 23, 0.9);
       border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 13px;
+      font-size: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .brand {
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #f8fafc;
       display: flex;
       align-items: center;
@@ -39,32 +160,51 @@
     .badge {
       background: #1d4ed8;
       color: #fff;
-      font-size: 11px;
+      font-size: 10px;
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
     }
-    .stakes { color: #94a3b8; font-weight: 600; }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #161f33;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .x-handle { color: #60a5fa; font-weight: 700; }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     /* Arena & Oval Table */
     .arena {
       position: relative;
       width: 100%;
       max-width: 920px;
-      height: 460px;
-      margin: 18px auto 8px;
+      height: 455px;
+      margin: 14px auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 16px;
+      padding: 0 14px;
     }
     .table-outer {
       width: 100%;
       max-width: 660px;
-      height: 270px;
+      height: 265px;
       background: #151c2c;
       border-radius: 160px;
-      padding: 14px;
+      padding: 13px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.08);
       display: flex;
       align-items: center;
@@ -97,11 +237,11 @@
     .status-pill {
       background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      padding: 7px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      max-width: 90%;
+      max-width: 92%;
       box-shadow: 0 6px 18px rgba(0,0,0,0.25);
     }
     .community-row {
@@ -117,28 +257,28 @@
     .seat {
       position: absolute;
       min-width: 104px;
-      background: rgba(17, 24, 39, 0.92);
+      background: rgba(17, 24, 39, 0.93);
       border: 1.5px solid rgba(148, 163, 184, 0.25);
       border-radius: 12px;
       padding: 7px 10px;
       text-align: center;
       box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-      transition: transform 0.15s, border-color 0.15s;
     }
     .seat.active-turn {
       border-color: #facc15;
       box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25), 0 10px 24px rgba(0,0,0,0.55);
     }
     .seat.folded { opacity: 0.45; }
-    .seat-name { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .seat-name { font-size: 11px; color: #cbd5e1; font-weight: 800; }
+    .seat-sub { font-size: 10px; color: #60a5fa; font-weight: 600; }
     .seat-chips { font-size: 13px; font-weight: 800; color: #4ade80; margin-top: 2px; }
     .seat-last { font-size: 10px; color: #fde047; margin-top: 2px; min-height: 13px; }
-    .mini-cards { display: flex; justify-content: center; gap: 4px; margin-top: 5px; }
+    .mini-cards { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
 
-    .seat-top-left { top: 14px; left: 14%; }
-    .seat-top-right { top: 14px; right: 14%; }
+    .seat-top-left { top: 12px; left: 14%; }
+    .seat-top-right { top: 12px; right: 14%; }
     .seat-right { top: 50%; right: 6px; transform: translateY(-50%); }
-    .seat-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); min-width: 155px; border-color: #3b82f6; }
+    .seat-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); min-width: 162px; border-color: #3b82f6; }
 
     /* Cards */
     .card {
@@ -155,11 +295,7 @@
       font-weight: 800;
       box-shadow: 0 3px 8px rgba(0,0,0,0.35);
     }
-    .card.lg {
-      width: 44px;
-      height: 62px;
-      font-size: 12px;
-    }
+    .card.lg { width: 44px; height: 62px; font-size: 12px; }
     .card.back {
       background: repeating-linear-gradient(45deg, #1e3a8a, #1e3a8a 5px, #172554 5px, #172554 10px);
       border: 1.5px solid #93c5fd;
@@ -168,12 +304,12 @@
 
     /* Bottom Controls & Log */
     .bottom-panel {
-      background: rgba(10, 14, 23, 0.92);
+      background: rgba(10, 14, 23, 0.94);
       border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 12px 16px 16px;
+      padding: 11px 16px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .controls {
       display: flex;
@@ -181,7 +317,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    button {
+    .act-btn {
       border: none;
       border-radius: 8px;
       padding: 9px 14px;
@@ -193,7 +329,7 @@
     .btn-check { background: #3b82f6; color: #fff; }
     .btn-raise { background: #eab308; color: #111827; }
     .btn-fold { background: #ef4444; color: #fff; }
-    .btn-refill { background: #334155; color: #f8fafc; }
+    .btn-claim { background: #8b5cf6; color: #fff; }
 
     .log-box {
       max-width: 920px;
@@ -205,7 +341,7 @@
       padding: 8px 12px;
       font-size: 11px;
       color: #94a3b8;
-      max-height: 76px;
+      max-height: 72px;
       overflow-y: auto;
     }
     .log-item { margin: 2px 0; }
@@ -221,86 +357,252 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">
-      <span>BASE POKER</span>
-      <span class="badge">TEST TABLE</span>
+
+  <!-- STEP 1: X HANDLE LOGIN -->
+  <div class="flow-screen" id="screen-x">
+    <div class="flow-card">
+      <div class="steps-indicator">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+      <h1 class="flow-title">Login with X Handle</h1>
+      <p class="flow-sub">Enter your X (Twitter) handle to start your Base Poker profile.</p>
+      <div class="input-wrap">
+        <label class="input-label" for="xInput">X Handle</label>
+        <input class="text-input" id="xInput" type="text" placeholder="@yourhandle" maxlength="25" />
+        <div class="err-text" id="xErr"></div>
+      </div>
+      <button class="primary-btn" onclick="submitXHandle()">Continue with X</button>
     </div>
-    <div class="stakes">NLH • Blinds 25 / 50</div>
   </div>
 
-  <div class="arena">
-    <!-- Seat 1: Bot Alex -->
-    <div class="seat seat-top-left" id="seat-1">
-      <div class="seat-name">Bot Alex</div>
-      <div class="seat-chips" id="chips-1">1000</div>
-      <div class="seat-last" id="last-1"></div>
-      <div class="mini-cards" id="cards-1"></div>
+  <!-- STEP 2: CREATE USERNAME -->
+  <div class="flow-screen hidden" id="screen-username">
+    <div class="flow-card">
+      <div class="steps-indicator">
+        <div class="step-dot done"></div>
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+      </div>
+      <h2 class="flow-title">Create Username</h2>
+      <p class="flow-sub">Logged in as <span class="x-handle" id="previewX">@handle</span>. Choose your table display name.</p>
+      <div class="input-wrap">
+        <label class="input-label" for="usernameInput">Game Username</label>
+        <input class="text-input" id="usernameInput" type="text" placeholder="e.g. AcePlayer" maxlength="18" />
+        <div class="err-text" id="userErr"></div>
+      </div>
+      <button class="primary-btn" onclick="submitUsername()">Save Username</button>
+      <button class="secondary-link" onclick="goStep('x')">Change X Handle</button>
     </div>
+  </div>
 
-    <!-- Seat 2: Bot Maya -->
-    <div class="seat seat-top-right" id="seat-2">
-      <div class="seat-name">Bot Maya</div>
-      <div class="seat-chips" id="chips-2">1000</div>
-      <div class="seat-last" id="last-2"></div>
-      <div class="mini-cards" id="cards-2"></div>
+  <!-- STEP 3: CLAIM NEW CHIPS -->
+  <div class="flow-screen hidden" id="screen-claim">
+    <div class="flow-card">
+      <div class="steps-indicator">
+        <div class="step-dot done"></div>
+        <div class="step-dot done"></div>
+        <div class="step-dot active"></div>
+      </div>
+      <h2 class="flow-title">Claim Starter Chips</h2>
+      <p class="flow-sub">Welcome, <strong id="previewUser">Player</strong>! Claim your free chips to sit at the table.</p>
+      <div class="claim-box">
+        <div class="claim-amount">+1,000 CHIPS</div>
+        <div class="claim-meta">Base Poker Welcome Faucet • Ready to Play</div>
+      </div>
+      <button class="primary-btn green" onclick="claimStarterChips()">Claim New Chips & Enter Table</button>
     </div>
+  </div>
 
-    <!-- Seat 3: Bot Leo -->
-    <div class="seat seat-right" id="seat-3">
-      <div class="seat-name">Bot Leo</div>
-      <div class="seat-chips" id="chips-3">1000</div>
-      <div class="seat-last" id="last-3"></div>
-      <div class="mini-cards" id="cards-3"></div>
-    </div>
-
-    <!-- Center Oval Table -->
-    <div class="table-outer">
-      <div class="felt">
-        <div class="pot-box">POT: <span id="potVal">0</span></div>
-        <div class="status-pill" id="statusPill">Press "New Hand" to start dealing</div>
-        <div class="community-row" id="commCards"></div>
+  <!-- STEP 4: POKER TABLE -->
+  <div class="hidden" id="screen-game">
+    <div class="topbar">
+      <div class="brand">
+        <span>BASE POKER</span>
+        <span class="badge">OVAL TABLE</span>
+      </div>
+      <div class="user-pill">
+        <span id="topUser">Player</span>
+        <span class="x-handle" id="topX">@handle</span>
+        <button class="mini-btn" onclick="switchAccount()">Switch</button>
       </div>
     </div>
 
-    <!-- Seat 0: You -->
-    <div class="seat seat-bottom active-turn" id="seat-0">
-      <div class="seat-name">YOU (Player)</div>
-      <div class="seat-chips" id="chips-0">1000</div>
-      <div class="seat-last" id="last-0"></div>
-      <div class="mini-cards" id="cards-0"></div>
-    </div>
-  </div>
+    <div class="arena">
+      <div class="seat seat-top-left" id="seat-1">
+        <div class="seat-name">Bot Alex</div>
+        <div class="seat-sub">AI Seat</div>
+        <div class="seat-chips" id="chips-1">1000</div>
+        <div class="seat-last" id="last-1"></div>
+        <div class="mini-cards" id="cards-1"></div>
+      </div>
 
-  <div class="bottom-panel">
-    <div class="controls">
-      <button class="btn-deal" onclick="startHand()">New Hand</button>
-      <button class="btn-check" onclick="playerMove('call')">Call / Check (50)</button>
-      <button class="btn-raise" onclick="playerMove('raise')">Raise (+100)</button>
-      <button class="btn-fold" onclick="playerMove('fold')">Fold</button>
-      <button class="btn-refill" onclick="refillChips()">+500 Chips</button>
+      <div class="seat seat-top-right" id="seat-2">
+        <div class="seat-name">Bot Maya</div>
+        <div class="seat-sub">AI Seat</div>
+        <div class="seat-chips" id="chips-2">1000</div>
+        <div class="seat-last" id="last-2"></div>
+        <div class="mini-cards" id="cards-2"></div>
+      </div>
+
+      <div class="seat seat-right" id="seat-3">
+        <div class="seat-name">Bot Leo</div>
+        <div class="seat-sub">AI Seat</div>
+        <div class="seat-chips" id="chips-3">1000</div>
+        <div class="seat-last" id="last-3"></div>
+        <div class="mini-cards" id="cards-3"></div>
+      </div>
+
+      <div class="table-outer">
+        <div class="felt">
+          <div class="pot-box">POT: <span id="potVal">0</span></div>
+          <div class="status-pill" id="statusPill">Press "New Hand" to start dealing</div>
+          <div class="community-row" id="commCards"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-bottom active-turn" id="seat-0">
+        <div class="seat-name" id="seatName-0">YOU</div>
+        <div class="seat-sub" id="seatHandle-0">@handle</div>
+        <div class="seat-chips" id="chips-0">0</div>
+        <div class="seat-last" id="last-0"></div>
+        <div class="mini-cards" id="cards-0"></div>
+      </div>
     </div>
-    <div class="log-box" id="logBox">
-      <div class="log-item">Table ready. Click "New Hand" to deal cards.</div>
+
+    <div class="bottom-panel">
+      <div class="controls">
+        <button class="act-btn btn-deal" onclick="startHand()">New Hand</button>
+        <button class="act-btn btn-check" onclick="playerMove('call')">Call / Check (50)</button>
+        <button class="act-btn btn-raise" onclick="playerMove('raise')">Raise (+100)</button>
+        <button class="act-btn btn-fold" onclick="playerMove('fold')">Fold</button>
+        <button class="act-btn btn-claim" onclick="claimMoreChips()">Claim +1,000 Chips</button>
+      </div>
+      <div class="log-box" id="logBox">
+        <div class="log-item">Welcome to Base Poker!</div>
+      </div>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY = "base_poker_profile_v1";
+    let profile = { xHandle: "", username: "", chips: 0, claimedInitial: false };
+
+    function saveProfile() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    }
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) profile = { ...profile, ...JSON.parse(raw) };
+      } catch (_) {}
+    }
+
+    function goStep(step) {
+      document.getElementById("screen-x").classList.toggle("hidden", step !== "x");
+      document.getElementById("screen-username").classList.toggle("hidden", step !== "username");
+      document.getElementById("screen-claim").classList.toggle("hidden", step !== "claim");
+      document.getElementById("screen-game").classList.toggle("hidden", step !== "game");
+
+      if (step === "username") {
+        document.getElementById("previewX").textContent = profile.xHandle;
+        document.getElementById("usernameInput").value = profile.username || "";
+      }
+      if (step === "claim") {
+        document.getElementById("previewUser").textContent = profile.username;
+      }
+      if (step === "game") {
+        syncPlayerIdentity();
+        updateUI('Press "New Hand" to start dealing');
+      }
+    }
+
+    function submitXHandle() {
+      let val = document.getElementById("xInput").value.trim();
+      const err = document.getElementById("xErr");
+      if (!val) {
+        err.textContent = "Please enter your X handle.";
+        return;
+      }
+      if (!val.startsWith("@")) val = "@" + val;
+      val = val.replace(/\s+/g, "");
+      if (val.length < 2) {
+        err.textContent = "X handle is too short.";
+        return;
+      }
+      err.textContent = "";
+      profile.xHandle = val;
+      saveProfile();
+      goStep("username");
+    }
+
+    function submitUsername() {
+      const val = document.getElementById("usernameInput").value.trim();
+      const err = document.getElementById("userErr");
+      if (val.length < 2) {
+        err.textContent = "Username must be at least 2 characters.";
+        return;
+      }
+      err.textContent = "";
+      profile.username = val;
+      saveProfile();
+      if (profile.claimedInitial) {
+        goStep("game");
+      } else {
+        goStep("claim");
+      }
+    }
+
+    function claimStarterChips() {
+      profile.chips = (profile.chips || 0) + 1000;
+      profile.claimedInitial = true;
+      saveProfile();
+      goStep("game");
+      addLog(`${profile.username} (${profile.xHandle}) claimed 1,000 starter chips!`);
+    }
+
+    function claimMoreChips() {
+      profile.chips += 1000;
+      players[0].chips = profile.chips;
+      saveProfile();
+      addLog(`${profile.username} claimed +1,000 new chips!`);
+      updateUI("Claimed +1,000 new chips!");
+    }
+
+    function switchAccount() {
+      inHand = false;
+      pot = 0;
+      goStep("x");
+    }
+
+    // Poker Engine
     const suits = ["♠", "♥", "♦", "♣"];
     const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
     const rankValue = Object.fromEntries(ranks.map((r, i) => [r, i + 2]));
 
     let players = [
-      { id: 0, name: "You", chips: 1000, cards: [], folded: false, last: "" },
-      { id: 1, name: "Bot Alex", chips: 1000, cards: [], folded: false, last: "" },
-      { id: 2, name: "Bot Maya", chips: 1000, cards: [], folded: false, last: "" },
-      { id: 3, name: "Bot Leo", chips: 1000, cards: [], folded: false, last: "" }
+      { id: 0, name: "You", handle: "@handle", chips: 0, cards: [], folded: false, last: "" },
+      { id: 1, name: "Bot Alex", handle: "AI", chips: 1000, cards: [], folded: false, last: "" },
+      { id: 2, name: "Bot Maya", handle: "AI", chips: 1000, cards: [], folded: false, last: "" },
+      { id: 3, name: "Bot Leo", handle: "AI", chips: 1000, cards: [], folded: false, last: "" }
     ];
 
     let deck = [];
     let community = [];
     let pot = 0;
     let inHand = false;
+
+    function syncPlayerIdentity() {
+      players[0].name = profile.username || "You";
+      players[0].handle = profile.xHandle || "@handle";
+      players[0].chips = profile.chips || 0;
+      document.getElementById("topUser").textContent = players[0].name;
+      document.getElementById("topX").textContent = players[0].handle;
+      document.getElementById("seatName-0").textContent = players[0].name;
+      document.getElementById("seatHandle-0").textContent = players[0].handle;
+    }
 
     function addLog(text) {
       const box = document.getElementById("logBox");
@@ -332,7 +634,6 @@
     }
 
     function scoreHand(cards) {
-      // Simple high-card + pair evaluation for fast demo showdown
       const values = cards.map(c => rankValue[c.r]).sort((a, b) => b - a);
       const counts = {};
       for (const v of values) counts[v] = (counts[v] || 0) + 1;
@@ -342,6 +643,9 @@
     }
 
     function updateUI(statusMsg, revealAll = false) {
+      profile.chips = players[0].chips;
+      saveProfile();
+
       document.getElementById("potVal").textContent = pot;
       if (statusMsg) document.getElementById("statusPill").textContent = statusMsg;
 
@@ -363,17 +667,15 @@
       }
     }
 
-    function refillChips() {
-      for (const p of players) {
-        if (p.chips < 200) p.chips += 500;
-      }
-      addLog("Added +500 chips to low stacks.");
-      updateUI("Chips refilled! Click New Hand.");
-    }
-
     function startHand() {
+      if (players[0].chips < 25) {
+        updateUI('Not enough chips! Click "Claim +1,000 Chips"');
+        return;
+      }
+      for (let i = 1; i < players.length; i++) {
+        if (players[i].chips < 50) players[i].chips = 1000;
+      }
       for (const p of players) {
-        if (p.chips < 50) p.chips = 1000;
         p.cards = [];
         p.folded = false;
         p.last = "";
@@ -390,7 +692,7 @@
       }
 
       inHand = true;
-      addLog("New hand dealt. Flop is on the table.");
+      addLog("New hand dealt. Flop on table.");
       updateUI("Your turn: Call/Check, Raise, or Fold");
     }
 
@@ -398,8 +700,7 @@
       for (let i = 1; i < players.length; i++) {
         const b = players[i];
         if (b.folded) continue;
-        const roll = Math.random();
-        if (roll < 0.22 && community.length < 5) {
+        if (Math.random() < 0.22 && community.length < 5) {
           b.folded = true;
           b.last = "Fold";
           addLog(`${b.name} folded.`);
@@ -444,7 +745,7 @@
       if (type === "fold") {
         me.folded = true;
         me.last = "Fold";
-        addLog("You folded.");
+        addLog(`${me.name} folded.`);
         botsAct(0);
         finishHand();
         return;
@@ -455,7 +756,7 @@
       me.chips -= actual;
       pot += actual;
       me.last = type === "raise" ? `Raise ${actual}` : `Call ${actual}`;
-      addLog(`You ${type === "raise" ? "raised" : "called"} ${actual}.`);
+      addLog(`${me.name} ${type === "raise" ? "raised" : "called"} ${actual}.`);
 
       botsAct(actual);
 
@@ -475,7 +776,13 @@
       }
     }
 
-    updateUI('Press "New Hand" to start dealing');
+    // Init
+    loadProfile();
+    document.getElementById("xInput").value = profile.xHandle || "";
+    if (!profile.xHandle) goStep("x");
+    else if (!profile.username) goStep("username");
+    else if (!profile.claimedInitial) goStep("claim");
+    else goStep("game");
   </script>
 </body>
 </html>
