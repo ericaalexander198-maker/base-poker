@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Base Poker — X Login & Chips</title>
+  <title>Base Poker — Live Streets & Timer</title>
   <style>
     * { box-sizing: border-box; user-select: none; }
     body {
@@ -18,7 +18,7 @@
       overflow-x: hidden;
     }
 
-    /* Onboarding Flow Screens (Steps 1, 2, 3) */
+    /* Onboarding Flow Screens */
     .flow-screen {
       min-height: 100vh;
       display: flex;
@@ -63,10 +63,7 @@
       margin: 0 0 20px;
       line-height: 1.5;
     }
-    .input-wrap {
-      text-align: left;
-      margin-bottom: 16px;
-    }
+    .input-wrap { text-align: left; margin-bottom: 16px; }
     .input-label {
       display: block;
       font-size: 12px;
@@ -99,16 +96,8 @@
       padding: 18px 14px;
       margin-bottom: 18px;
     }
-    .claim-amount {
-      font-size: 28px;
-      font-weight: 900;
-      color: #4ade80;
-    }
-    .claim-meta {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 6px;
-    }
+    .claim-amount { font-size: 28px; font-weight: 900; color: #4ade80; }
+    .claim-meta { font-size: 12px; color: #cbd5e1; margin-top: 6px; }
 
     .primary-btn {
       width: 100%;
@@ -121,10 +110,7 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .primary-btn.green {
-      background: #22c55e;
-      color: #052e16;
-    }
+    .primary-btn.green { background: #22c55e; color: #052e16; }
     .secondary-link {
       margin-top: 12px;
       background: transparent;
@@ -134,7 +120,6 @@
       cursor: pointer;
       text-decoration: underline;
     }
-
     .hidden { display: none !important; }
 
     /* Top Bar */
@@ -191,8 +176,8 @@
       position: relative;
       width: 100%;
       max-width: 920px;
-      height: 455px;
-      margin: 14px auto 6px;
+      height: 465px;
+      margin: 12px auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -201,7 +186,7 @@
     .table-outer {
       width: 100%;
       max-width: 660px;
-      height: 265px;
+      height: 270px;
       background: #151c2c;
       border-radius: 160px;
       padding: 13px;
@@ -224,20 +209,28 @@
       padding: 12px;
       text-align: center;
     }
+    .street-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bbf7d0;
+      margin-bottom: 4px;
+    }
     .pot-box {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       border: 1px solid rgba(255,255,255,0.14);
       padding: 4px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       color: #fde047;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .status-pill {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       color: #0f172a;
-      padding: 7px 15px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -248,7 +241,7 @@
       display: flex;
       gap: 6px;
       margin-top: 10px;
-      min-height: 58px;
+      min-height: 62px;
       align-items: center;
       justify-content: center;
     }
@@ -256,31 +249,54 @@
     /* Seats around Oval */
     .seat {
       position: absolute;
-      min-width: 104px;
-      background: rgba(17, 24, 39, 0.93);
+      min-width: 106px;
+      background: rgba(17, 24, 39, 0.94);
       border: 1.5px solid rgba(148, 163, 184, 0.25);
       border-radius: 12px;
       padding: 7px 10px;
       text-align: center;
       box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      transition: transform 0.15s, border-color 0.15s;
     }
     .seat.active-turn {
       border-color: #facc15;
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25), 0 10px 24px rgba(0,0,0,0.55);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28), 0 10px 24px rgba(0,0,0,0.6);
     }
     .seat.folded { opacity: 0.45; }
     .seat-name { font-size: 11px; color: #cbd5e1; font-weight: 800; }
     .seat-sub { font-size: 10px; color: #60a5fa; font-weight: 600; }
     .seat-chips { font-size: 13px; font-weight: 800; color: #4ade80; margin-top: 2px; }
     .seat-last { font-size: 10px; color: #fde047; margin-top: 2px; min-height: 13px; }
+    .timer-badge {
+      display: none;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #facc15;
+    }
+    .seat.active-turn .timer-badge { display: inline-block; }
+    .timer-badge.urgent { background: #7f1d1d; color: #fca5a5; }
     .mini-cards { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
 
     .seat-top-left { top: 12px; left: 14%; }
     .seat-top-right { top: 12px; right: 14%; }
     .seat-right { top: 50%; right: 6px; transform: translateY(-50%); }
-    .seat-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); min-width: 162px; border-color: #3b82f6; }
+    .seat-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); min-width: 168px; border-color: #3b82f6; }
 
-    /* Cards */
+    /* Cards & Deal Animation */
+    @keyframes dealIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.75) rotate(-8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
     .card {
       width: 38px;
       height: 54px;
@@ -294,6 +310,7 @@
       font-size: 11px;
       font-weight: 800;
       box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      animation: dealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .card.lg { width: 44px; height: 62px; font-size: 12px; }
     .card.back {
@@ -325,6 +342,7 @@
       font-size: 12px;
       cursor: pointer;
     }
+    .act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-deal { background: #22c55e; color: #052e16; }
     .btn-check { background: #3b82f6; color: #fff; }
     .btn-raise { background: #eab308; color: #111827; }
@@ -347,7 +365,7 @@
     .log-item { margin: 2px 0; }
 
     @media (max-width: 600px) {
-      .arena { height: 430px; }
+      .arena { height: 435px; }
       .table-outer { height: 225px; }
       .seat { min-width: 86px; padding: 5px 7px; }
       .seat-top-left { left: 4px; }
@@ -367,7 +385,7 @@
         <div class="step-dot"></div>
       </div>
       <h1 class="flow-title">Login with X Handle</h1>
-      <p class="flow-sub">Enter your X (Twitter) handle to start your Base Poker profile.</p>
+      <p class="flow-sub">Enter your X handle to start your Base Poker profile.</p>
       <div class="input-wrap">
         <label class="input-label" for="xInput">X Handle</label>
         <input class="text-input" id="xInput" type="text" placeholder="@yourhandle" maxlength="25" />
@@ -406,10 +424,10 @@
         <div class="step-dot active"></div>
       </div>
       <h2 class="flow-title">Claim Starter Chips</h2>
-      <p class="flow-sub">Welcome, <strong id="previewUser">Player</strong>! Claim your free chips to sit at the table.</p>
+      <p class="flow-sub">Welcome, <strong id="previewUser">Player</strong>! Claim your chips to sit at the table.</p>
       <div class="claim-box">
         <div class="claim-amount">+1,000 CHIPS</div>
-        <div class="claim-meta">Base Poker Welcome Faucet • Ready to Play</div>
+        <div class="claim-meta">Base Poker Faucet • Ready to Play</div>
       </div>
       <button class="primary-btn green" onclick="claimStarterChips()">Claim New Chips & Enter Table</button>
     </div>
@@ -420,7 +438,7 @@
     <div class="topbar">
       <div class="brand">
         <span>BASE POKER</span>
-        <span class="badge">OVAL TABLE</span>
+        <span class="badge">15s TURN • LIVE DEAL</span>
       </div>
       <div class="user-pill">
         <span id="topUser">Player</span>
@@ -435,6 +453,7 @@
         <div class="seat-sub">AI Seat</div>
         <div class="seat-chips" id="chips-1">1000</div>
         <div class="seat-last" id="last-1"></div>
+        <div class="timer-badge" id="timer-1">15s</div>
         <div class="mini-cards" id="cards-1"></div>
       </div>
 
@@ -443,6 +462,7 @@
         <div class="seat-sub">AI Seat</div>
         <div class="seat-chips" id="chips-2">1000</div>
         <div class="seat-last" id="last-2"></div>
+        <div class="timer-badge" id="timer-2">15s</div>
         <div class="mini-cards" id="cards-2"></div>
       </div>
 
@@ -451,41 +471,89 @@
         <div class="seat-sub">AI Seat</div>
         <div class="seat-chips" id="chips-3">1000</div>
         <div class="seat-last" id="last-3"></div>
+        <div class="timer-badge" id="timer-3">15s</div>
         <div class="mini-cards" id="cards-3"></div>
       </div>
 
       <div class="table-outer">
         <div class="felt">
+          <div class="street-tag" id="streetTag">PRE-FLOP</div>
           <div class="pot-box">POT: <span id="potVal">0</span></div>
-          <div class="status-pill" id="statusPill">Press "New Hand" to start dealing</div>
+          <div class="status-pill" id="statusPill">Press "New Hand" to start with Pre-Flop Raise</div>
           <div class="community-row" id="commCards"></div>
         </div>
       </div>
 
-      <div class="seat seat-bottom active-turn" id="seat-0">
+      <div class="seat seat-bottom" id="seat-0">
         <div class="seat-name" id="seatName-0">YOU</div>
         <div class="seat-sub" id="seatHandle-0">@handle</div>
         <div class="seat-chips" id="chips-0">0</div>
         <div class="seat-last" id="last-0"></div>
+        <div class="timer-badge" id="timer-0">15s</div>
         <div class="mini-cards" id="cards-0"></div>
       </div>
     </div>
 
     <div class="bottom-panel">
       <div class="controls">
-        <button class="act-btn btn-deal" onclick="startHand()">New Hand</button>
-        <button class="act-btn btn-check" onclick="playerMove('call')">Call / Check (50)</button>
-        <button class="act-btn btn-raise" onclick="playerMove('raise')">Raise (+100)</button>
-        <button class="act-btn btn-fold" onclick="playerMove('fold')">Fold</button>
+        <button class="act-btn btn-deal" id="btnNewHand" onclick="startHand()">New Hand</button>
+        <button class="act-btn btn-check" id="btnCall" onclick="playerMove('call')">Call / Check</button>
+        <button class="act-btn btn-raise" id="btnRaise" onclick="playerMove('raise')">Raise (+100)</button>
+        <button class="act-btn btn-fold" id="btnFold" onclick="playerMove('fold')">Fold</button>
         <button class="act-btn btn-claim" onclick="claimMoreChips()">Claim +1,000 Chips</button>
       </div>
       <div class="log-box" id="logBox">
-        <div class="log-item">Welcome to Base Poker!</div>
+        <div class="log-item">Welcome! Hands open with Pre-Flop Raise and deal cards one by one.</div>
       </div>
     </div>
   </div>
 
   <script>
+    // Web Audio Sound Synthesizer (No external files needed)
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.09, type = "sine", gainVal = 0.08, delay = 0) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    }
+
+    const sfx = {
+      card: () => { playTone(520, 0.055, "triangle", 0.07); playTone(780, 0.04, "sine", 0.04, 0.025); },
+      chip: () => { playTone(1250, 0.06, "sine", 0.07); playTone(1580, 0.07, "sine", 0.06, 0.045); },
+      raise: () => { playTone(440, 0.07, "triangle", 0.08); playTone(660, 0.09, "triangle", 0.08, 0.06); },
+      fold: () => { playTone(260, 0.14, "sawtooth", 0.05); },
+      tick: (urgent) => { playTone(urgent ? 980 : 620, 0.04, "square", urgent ? 0.05 : 0.025); },
+      win: () => {
+        playTone(523.25, 0.11, "triangle", 0.09, 0);
+        playTone(659.25, 0.11, "triangle", 0.09, 0.1);
+        playTone(783.99, 0.22, "triangle", 0.1, 0.2);
+      }
+    };
+
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+    // Profile & Onboarding
     const STORAGE_KEY = "base_poker_profile_v1";
     let profile = { xHandle: "", username: "", chips: 0, claimedInitial: false };
 
@@ -515,69 +583,68 @@
       }
       if (step === "game") {
         syncPlayerIdentity();
-        updateUI('Press "New Hand" to start dealing');
+        updateUI('Press "New Hand" to start with Pre-Flop Raise');
       }
     }
 
     function submitXHandle() {
+      getAudio();
       let val = document.getElementById("xInput").value.trim();
       const err = document.getElementById("xErr");
-      if (!val) {
-        err.textContent = "Please enter your X handle.";
-        return;
-      }
+      if (!val) { err.textContent = "Please enter your X handle."; return; }
       if (!val.startsWith("@")) val = "@" + val;
       val = val.replace(/\s+/g, "");
-      if (val.length < 2) {
-        err.textContent = "X handle is too short.";
-        return;
-      }
+      if (val.length < 2) { err.textContent = "X handle is too short."; return; }
       err.textContent = "";
       profile.xHandle = val;
       saveProfile();
+      sfx.chip();
       goStep("username");
     }
 
     function submitUsername() {
+      getAudio();
       const val = document.getElementById("usernameInput").value.trim();
       const err = document.getElementById("userErr");
-      if (val.length < 2) {
-        err.textContent = "Username must be at least 2 characters.";
-        return;
-      }
+      if (val.length < 2) { err.textContent = "Username must be at least 2 characters."; return; }
       err.textContent = "";
       profile.username = val;
       saveProfile();
-      if (profile.claimedInitial) {
-        goStep("game");
-      } else {
-        goStep("claim");
-      }
+      sfx.chip();
+      if (profile.claimedInitial) goStep("game");
+      else goStep("claim");
     }
 
     function claimStarterChips() {
+      getAudio();
       profile.chips = (profile.chips || 0) + 1000;
       profile.claimedInitial = true;
       saveProfile();
+      sfx.win();
       goStep("game");
-      addLog(`${profile.username} (${profile.xHandle}) claimed 1,000 starter chips!`);
+      addLog(`${profile.username} (${profile.xHandle}) claimed 1,000 chips!`);
     }
 
     function claimMoreChips() {
+      getAudio();
       profile.chips += 1000;
       players[0].chips = profile.chips;
       saveProfile();
+      sfx.win();
       addLog(`${profile.username} claimed +1,000 new chips!`);
       updateUI("Claimed +1,000 new chips!");
     }
 
     function switchAccount() {
+      stopTurnTimer();
+      handSeq++;
       inHand = false;
+      busy = false;
       pot = 0;
       goStep("x");
     }
 
-    // Poker Engine
+    // Poker Engine with 15s Turn Timer, Pre-Flop Raise & Step-by-Step Card Deal
     const suits = ["♠", "♥", "♦", "♣"];
     const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
     const rankValue = Object.fromEntries(ranks.map((r, i) => [r, i + 2]));
@@ -592,7 +659,14 @@
     let deck = [];
     let community = [];
     let pot = 0;
+    let currentBet = 0;
+    let street = "PRE-FLOP";
     let inHand = false;
+    let busy = false;
+    let activeSeat = null;
+    let timeLeft = 15;
+    let timerInterval = null;
+    let handSeq = 0;
 
     function syncPlayerIdentity() {
       players[0].name = profile.username || "You";
@@ -642,10 +716,31 @@
       return pairBonus + (values[0] || 0);
     }
 
+    function stopTurnTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function renderTimers() {
+      for (const p of players) {
+        const badge = document.getElementById(`timer-${p.id}`);
+        if (activeSeat === p.id && inHand && !busy) {
+          badge.textContent = `${timeLeft}s`;
+          badge.classList.toggle("urgent", timeLeft <= 5);
+        } else {
+          badge.textContent = "15s";
+          badge.classList.remove("urgent");
+        }
+      }
+    }
+
     function updateUI(statusMsg, revealAll = false) {
       profile.chips = players[0].chips;
       saveProfile();
 
+      document.getElementById("streetTag").textContent = street;
       document.getElementById("potVal").textContent = pot;
       if (statusMsg) document.getElementById("statusPill").textContent = statusMsg;
 
@@ -653,69 +748,171 @@
         .map(c => renderCard(c, true, true))
         .join("");
 
+      const canAct = inHand && !busy && activeSeat === 0 && !players[0].folded;
+      document.getElementById("btnNewHand").disabled = busy || inHand;
+      document.getElementById("btnCall").disabled = !canAct;
+      document.getElementById("btnRaise").disabled = !canAct;
+      document.getElementById("btnFold").disabled = !canAct;
+
+      const toCall = Math.max(0, currentBet);
+      document.getElementById("btnCall").textContent = toCall > 0 ? `Call (${Math.min(toCall, players[0].chips)})` : "Check";
+
       for (const p of players) {
         document.getElementById(`chips-${p.id}`).textContent = p.chips;
         document.getElementById(`last-${p.id}`).textContent = p.last;
         const seatEl = document.getElementById(`seat-${p.id}`);
         seatEl.classList.toggle("folded", p.folded);
-        seatEl.classList.toggle("active-turn", inHand && p.id === 0 && !p.folded);
+        seatEl.classList.toggle("active-turn", inHand && !busy && activeSeat === p.id && !p.folded);
 
         const showCards = p.id === 0 || revealAll;
         document.getElementById(`cards-${p.id}`).innerHTML = p.cards
           .map(c => renderCard(c, showCards && !p.folded, false))
           .join("");
       }
+      renderTimers();
     }
 
-    function startHand() {
-      if (players[0].chips < 25) {
-        updateUI('Not enough chips! Click "Claim +1,000 Chips"');
-        return;
-      }
-      for (let i = 1; i < players.length; i++) {
-        if (players[i].chips < 50) players[i].chips = 1000;
-      }
-      for (const p of players) {
-        p.cards = [];
-        p.folded = false;
-        p.last = "";
-      }
-      deck = createDeck();
-      community = [deck.pop(), deck.pop(), deck.pop()];
-      pot = 0;
+    function startTurnTimer(seatId, seq) {
+      stopTurnTimer();
+      activeSeat = seatId;
+      timeLeft = 15;
+      updateUI();
 
-      for (const p of players) {
-        p.cards = [deck.pop(), deck.pop()];
-        const ante = Math.min(25, p.chips);
-        p.chips -= ante;
-        pot += ante;
-      }
+      timerInterval = setInterval(() => {
+        if (seq !== handSeq || !inHand || busy || activeSeat !== seatId) {
+          stopTurnTimer();
+          return;
+        }
+        timeLeft -= 1;
+        if (timeLeft <= 5 && timeLeft > 0) {
+          sfx.tick(true);
+        } else if (timeLeft > 0) {
+          sfx.tick(false);
+        }
+        renderTimers();
 
-      inHand = true;
-      addLog("New hand dealt. Flop on table.");
-      updateUI("Your turn: Call/Check, Raise, or Fold");
+        if (timeLeft <= 0) {
+          stopTurnTimer();
+          if (seatId === 0) {
+            addLog("15s timer expired! Auto-folded.");
+            sfx.fold();
+            players[0].folded = true;
+            players[0].last = "Timed Out (Fold)";
+            activeSeat = null;
+            finishHand();
+          } else {
+            const b = players[seatId];
+            b.folded = true;
+            b.last = "Timed Out";
+            addLog(`${b.name} timed out and folded.`);
+            activeSeat = 0;
+            updateUI("Your turn: Call/Check, Raise, or Fold");
+            startTurnTimer(0, seq);
+          }
+        }
+      }, 1000);
     }
 
-    function botsAct(betAmount) {
-      for (let i = 1; i < players.length; i++) {
-        const b = players[i];
-        if (b.folded) continue;
-        if (Math.random() < 0.22 && community.length < 5) {
-          b.folded = true;
-          b.last = "Fold";
-          addLog(`${b.name} folded.`);
-        } else {
-          const pay = Math.min(betAmount, b.chips);
-          b.chips -= pay;
-          pot += pay;
-          b.last = betAmount > 50 ? `Raise ${pay}` : `Call ${pay}`;
-          addLog(`${b.name} put ${pay} into pot.`);
+    async function dealHoleCardsOneByOne(seq) {
+      for (let round = 0; round < 2; round++) {
+        for (const p of players) {
+          if (seq !== handSeq) return;
+          if (p.folded) continue;
+          p.cards.push(deck.pop());
+          sfx.card();
+          updateUI();
+          await sleep(160);
         }
       }
     }
 
+    async function dealCommunityCards(count, nextStreet, seq) {
+      busy = true;
+      stopTurnTimer();
+      activeSeat = null;
+      street = nextStreet;
+      currentBet = 50;
+      updateUI(`Dealing ${nextStreet}...`);
+
+      for (let i = 0; i < count; i++) {
+        if (seq !== handSeq) return;
+        community.push(deck.pop());
+        sfx.card();
+        updateUI(`Dealing ${nextStreet} (${i + 1}/${count})...`);
+        await sleep(360);
+      }
+
+      busy = false;
+      const alive = players.filter(p => !p.folded);
+      if (alive.length <= 1) {
+        finishHand();
+        return;
+      }
+
+      if (players[0].folded) {
+        await runBotOnlyRound(seq);
+      } else {
+        updateUI(`${nextStreet} ready! Your turn (15s)`);
+        startTurnTimer(0, seq);
+      }
+    }
+
+    async function runBotOnlyRound(seq) {
+      busy = true;
+      updateUI("Bots acting...");
+      for (let i = 1; i < players.length; i++) {
+        if (seq !== handSeq) return;
+        const b = players[i];
+        if (b.folded) continue;
+        startTurnTimer(b.id, seq);
+        await sleep(650);
+        stopTurnTimer();
+        if (seq !== handSeq) return;
+
+        if (Math.random() < 0.25 && street !== "RIVER") {
+          b.folded = true;
+          b.last = "Fold";
+          sfx.fold();
+          addLog(`${b.name} folded.`);
+        } else {
+          const pay = Math.min(currentBet, b.chips);
+          b.chips -= pay;
+          pot += pay;
+          b.last = `Call ${pay}`;
+          sfx.chip();
+          addLog(`${b.name} called ${pay}.`);
+        }
+        updateUI();
+      }
+      busy = false;
+      await advanceStreetOrShowdown(seq);
+    }
+
+    async function advanceStreetOrShowdown(seq) {
+      if (seq !== handSeq) return;
+      const alive = players.filter(p => !p.folded);
+      if (alive.length <= 1) {
+        finishHand();
+        return;
+      }
+      if (street === "PRE-FLOP") {
+        await dealCommunityCards(3, "FLOP", seq);
+      } else if (street === "FLOP") {
+        await dealCommunityCards(1, "TURN", seq);
+      } else if (street === "TURN") {
+        await dealCommunityCards(1, "RIVER", seq);
+      } else {
+        finishHand();
+      }
+    }
+
     function finishHand() {
+      stopTurnTimer();
+      activeSeat = null;
       inHand = false;
+      busy = false;
+      street = "SHOWDOWN";
+
       const contenders = players.filter(p => !p.folded);
       let winner = contenders[0];
       let bestScore = -1;
@@ -728,52 +925,163 @@
         }
       }
 
-      winner.chips += pot;
       const wonAmount = pot;
+      winner.chips += wonAmount;
       pot = 0;
+      sfx.win();
       addLog(`${winner.name} wins ${wonAmount} chips!`);
       updateUI(`${winner.name} wins ${wonAmount}! Press New Hand`, true);
     }
 
-    function playerMove(type) {
-      if (!inHand) {
-        updateUI('Click "New Hand" first');
+    async function startHand() {
+      getAudio();
+      if (busy || inHand) return;
+      if (players[0].chips < 125) {
+        updateUI('Need at least 125 chips for Pre-Flop! Click "Claim +1,000 Chips"');
         return;
       }
+
+      handSeq += 1;
+      const seq = handSeq;
+      busy = true;
+      inHand = true;
+      street = "PRE-FLOP";
+      community = [];
+      pot = 0;
+
+      for (let i = 1; i < players.length; i++) {
+        if (players[i].chips < 200) players[i].chips = 1000;
+      }
+      for (const p of players) {
+        p.cards = [];
+        p.folded = false;
+        p.last = "";
+      }
+
+      deck = createDeck();
+
+      // Pre-Flop Opening Raise (25 ante + 100 opening raise)
+      const openingRaise = 100;
+      currentBet = openingRaise;
+      const myAnte = 25;
+      const myRaise = Math.min(openingRaise, players[0].chips - myAnte);
+      players[0].chips -= (myAnte + myRaise);
+      pot += (myAnte + myRaise);
+      players[0].last = `Pre-Flop Raise ${myRaise}`;
+      sfx.raise();
+      addLog(`Hand started with Pre-Flop Raise (${myRaise}) + 25 ante.`);
+      updateUI("Dealing hole cards...");
+
+      await dealHoleCardsOneByOne(seq);
+      if (seq !== handSeq) return;
+
+      // Bots respond to Pre-Flop Raise one by one
+      for (let i = 1; i < players.length; i++) {
+        if (seq !== handSeq) return;
+        const b = players[i];
+        startTurnTimer(b.id, seq);
+        await sleep(600);
+        stopTurnTimer();
+        if (seq !== handSeq) return;
+
+        const bAnte = Math.min(25, b.chips);
+        b.chips -= bAnte;
+        pot += bAnte;
+
+        if (Math.random() < 0.25) {
+          b.folded = true;
+          b.last = "Fold";
+          sfx.fold();
+          addLog(`${b.name} folded to Pre-Flop raise.`);
+        } else {
+          const bCall = Math.min(openingRaise, b.chips);
+          b.chips -= bCall;
+          pot += bCall;
+          b.last = `Call ${bCall}`;
+          sfx.chip();
+          addLog(`${b.name} called ${bCall} pre-flop.`);
+        }
+        updateUI();
+      }
+
+      busy = false;
+      const alive = players.filter(p => !p.folded);
+      if (alive.length <= 1) {
+        finishHand();
+        return;
+      }
+
+      updateUI("Pre-Flop complete! Your turn (15s)");
+      startTurnTimer(0, seq);
+    }
+
+    async function playerMove(type) {
+      getAudio();
+      if (!inHand || busy || activeSeat !== 0 || players[0].folded) return;
+      stopTurnTimer();
+      activeSeat = null;
+      busy = true;
+
+      const seq = handSeq;
       const me = players[0];
 
       if (type === "fold") {
         me.folded = true;
         me.last = "Fold";
+        sfx.fold();
         addLog(`${me.name} folded.`);
-        botsAct(0);
-        finishHand();
+        updateUI("You folded.");
+        await sleep(300);
+        await runBotOnlyRound(seq);
         return;
       }
 
-      const desired = type === "raise" ? 100 : 50;
-      const actual = Math.min(desired, me.chips);
-      me.chips -= actual;
-      pot += actual;
-      me.last = type === "raise" ? `Raise ${actual}` : `Call ${actual}`;
-      addLog(`${me.name} ${type === "raise" ? "raised" : "called"} ${actual}.`);
-
-      botsAct(actual);
-
-      const alive = players.filter(p => !p.folded);
-      if (alive.length === 1) {
-        finishHand();
-        return;
-      }
-
-      if (community.length < 5) {
-        community.push(deck.pop());
-        const street = community.length === 4 ? "Turn" : "River";
-        addLog(`${street} card dealt.`);
-        updateUI(`${street} dealt — Your turn`);
+      if (type === "raise") {
+        const inc = Math.min(100, me.chips);
+        me.chips -= inc;
+        pot += inc;
+        currentBet = Math.max(50, inc);
+        me.last = `Raise +${inc}`;
+        sfx.raise();
+        addLog(`${me.name} raised +${inc}.`);
       } else {
-        finishHand();
+        const callAmt = Math.min(currentBet, me.chips);
+        me.chips -= callAmt;
+        pot += callAmt;
+        me.last = callAmt > 0 ? `Call ${callAmt}` : "Check";
+        sfx.chip();
+        addLog(`${me.name} ${callAmt > 0 ? `called ${callAmt}` : "checked"}.`);
       }
+      updateUI();
+
+      // Bots react in this street
+      for (let i = 1; i < players.length; i++) {
+        if (seq !== handSeq) return;
+        const b = players[i];
+        if (b.folded) continue;
+        startTurnTimer(b.id, seq);
+        await sleep(550);
+        stopTurnTimer();
+        if (seq !== handSeq) return;
+
+        if (Math.random() < 0.2 && street !== "RIVER") {
+          b.folded = true;
+          b.last = "Fold";
+          sfx.fold();
+          addLog(`${b.name} folded.`);
+        } else {
+          const pay = Math.min(currentBet, b.chips);
+          b.chips -= pay;
+          pot += pay;
+          b.last = pay > 0 ? `Call ${pay}` : "Check";
+          sfx.chip();
+          addLog(`${b.name} ${pay > 0 ? `put ${pay} in pot` : "checked"}.`);
+        }
+        updateUI();
+      }
+
+      busy = false;
+      await advanceStreetOrShowdown(seq);
     }
 
     // Init
