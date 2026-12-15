@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base Poker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #090d16;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .table {
+      width: 100%;
+      max-width: 680px;
+      background: #14532d;
+      border: 6px solid #78350f;
+      border-radius: 36px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-around;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px;
+      border-radius: 14px;
+    }
+    .label {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 14px;
+      min-height: 76px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      width: 52px;
+      height: 74px;
+      background: #fff;
+      color: #111;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5px;
+      box-sizing: border-box;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .red { color: #dc2626; }
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .deal { background: #22c55e; color: #052e16; }
+    .call { background: #3b82f6; color: #fff; }
+    .raise { background: #facc15; color: #1c1917; }
+    .fold { background: #ef4444; color: #fff; }
+    .msg {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #fde68a;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="table">
+    <div class="top-bar">
+      <div>You: <span id="you">1000</span></div>
+      <div>Pot: <span id="pot">0</span></div>
+      <div>Bot: <span id="bot">1000</span></div>
+    </div>
+
+    <div class="label">COMMUNITY CARDS</div>
+    <div class="cards" id="comm"></div>
+
+    <div class="label">YOUR CARDS</div>
+    <div class="cards" id="hand"></div>
+
+    <div class="btns">
+      <button class="deal" onclick="dealHand()">New Hand</button>
+      <button class="call" onclick="act('call')">Call (50)</button>
+      <button class="raise" onclick="act('raise')">Raise (100)</button>
+      <button class="fold" onclick="act('fold')">Fold</button>
+    </div>
+
+    <div class="msg" id="msg">New Hand চাপো খেলা শুরু করতে!</div>
+  </div>
+
+  <script>
+    const suits = ["♠", "♥", "♦", "♣"];
+    const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+    let deck = [], hand = [], comm = [], pot = 0, you = 1000, bot = 1000, active = false;
+
+    function newDeck() {
+      const d = [];
+      for (const s of suits) for (const r of ranks) d.push({ r, s });
+      return d.sort(() => Math.random() - 0.5);
+    }
+
+    function cardHTML(c) {
+      const red = c.s === "♥" || c.s === "♦";
+      return `<div class="card ${red ? "red" : ""}">
+        <span>${c.r}</span>
+        <span style="text-align:center;font-size:18px;">${c.s}</span>
+        <span style="text-align:right;">${c.r}</span>
+      </div>`;
+    }
+
+    function render(text) {
+      document.getElementById("you").innerText = you;
+      document.getElementById("bot").innerText = bot;
+      document.getElementById("pot").innerText = pot;
+      document.getElementById("comm").innerHTML = comm.map(cardHTML).join("");
+      document.getElementById("hand").innerHTML = hand.map(cardHTML).join("");
+      if (text) document.getElementById("msg").innerText = text;
+    }
+
+    function dealHand() {
+      if (you < 50 || bot < 50) { you = 1000; bot = 1000; }
+      deck = newDeck();
+      hand = [deck.pop(), deck.pop()];
+      comm = [deck.pop(), deck.pop(), deck.pop()];
+      you -= 50; bot -= 50; pot = 100; active = true;
+      render("নতুন হ্যান্ড শুরু! Call, Raise অথবা Fold করো।");
+    }
+
+    function act(type) {
+      if (!active) return render("আগে New Hand চাপো।");
+      if (type === "fold") {
+        bot += pot; pot = 0; active = false;
+        return render("তুমি Fold করেছ। Bot জিতেছে!");
+      }
+      const bet = Math.min(type === "raise" ? 100 : 50, you);
+      you -= bet; pot += bet;
+      const bBet = Math.min(bet, bot);
+      bot -= bBet; pot += bBet;
+
+      if (comm.length < 5) {
+        comm.push(deck.pop());
+        render(`তুমি ${type.toUpperCase()} করেছ। নতুন কার্ড এসেছে!`);
+      } else {
+        if (Math.random() > 0.45) {
+          you += pot;
+          render(`দারুণ! তুমি ${pot} জিতেছ!`);
+        } else {
+          bot += pot;
+          render(`Bot ${pot} জিতেছে!`);
+        }
+        pot = 0; active = false;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
